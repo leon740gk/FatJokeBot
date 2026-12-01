@@ -1,0 +1,2106 @@
+{
+  "code": "deutsch",
+  "title": "Німецька мова",
+  "aliases": [
+    "німецька",
+    "німецької",
+    "німецьку",
+    "німецька мова",
+    "нім",
+    "немецкий",
+    "дойч",
+    "deutsch",
+    "german"
+  ],
+  "shuffle_options": true,
+  "questions": [
+    {
+      "number": 1,
+      "text": "🟢 A1 · Вставте пропущене:\nIch ___ aus Spanien.",
+      "options": [
+        "komme",
+        "kommst",
+        "kommt",
+        "kommen"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "ich → закінчення -e: ich komme."
+    },
+    {
+      "number": 2,
+      "text": "🟢 A1 · Вставте пропущене:\nWie ___ du?",
+      "options": [
+        "heißt",
+        "heiße",
+        "heißen",
+        "heißet"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "du → -st, але основа heiß- закінчується на ß, тому просто -t: du heißt."
+    },
+    {
+      "number": 3,
+      "text": "🟢 A1 · Вставте пропущене:\nWir ___ Studenten.",
+      "options": [
+        "sind",
+        "seid",
+        "ist",
+        "bin"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "sein: ich bin, du bist, er ist, wir sind, ihr seid, sie sind."
+    },
+    {
+      "number": 4,
+      "text": "🟢 A1 · Вставте пропущене:\n___ du Geschwister?",
+      "options": [
+        "Hast",
+        "Habst",
+        "Hat",
+        "Habe"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "haben неправильне: du hast, er hat."
+    },
+    {
+      "number": 5,
+      "text": "🟢 A1 · Який артикль?\n___ Tisch",
+      "options": [
+        "der",
+        "die",
+        "das",
+        "den"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "der Tisch — чоловічий рід."
+    },
+    {
+      "number": 6,
+      "text": "🟢 A1 · Який артикль?\n___ Lampe",
+      "options": [
+        "die",
+        "der",
+        "das",
+        "dem"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "die Lampe — жіночий рід. Майже всі слова на -e жіночого роду."
+    },
+    {
+      "number": 7,
+      "text": "🟢 A1 · Який артикль?\n___ Mädchen",
+      "options": [
+        "das",
+        "die",
+        "der",
+        "den"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Слова на -chen завжди середнього роду, навіть «дівчинка»: das Mädchen."
+    },
+    {
+      "number": 8,
+      "text": "🟢 A1 · Який артикль?\n___ Auto",
+      "options": [
+        "das",
+        "der",
+        "die",
+        "den"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "das Auto — середній рід."
+    },
+    {
+      "number": 9,
+      "text": "🟢 A1 · Множина:\ndas Kind → ?",
+      "options": [
+        "die Kinder",
+        "die Kinds",
+        "die Kinde",
+        "die Kindern"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "das Kind — die Kinder."
+    },
+    {
+      "number": 10,
+      "text": "🟢 A1 · Множина:\nder Apfel → ?",
+      "options": [
+        "die Äpfel",
+        "die Apfels",
+        "die Apfeln",
+        "die Äpfeln"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "der Apfel — die Äpfel: лише умлаут, без закінчення."
+    },
+    {
+      "number": 11,
+      "text": "🟢 A1 · Що означає «Entschuldigung»?",
+      "options": [
+        "Перепрошую",
+        "Дякую",
+        "Будь ласка",
+        "До побачення"
+      ],
+      "correct": [
+        0
+      ]
+    },
+    {
+      "number": 12,
+      "text": "🟢 A1 · Що означає «der Schlüssel»?",
+      "options": [
+        "ключ",
+        "замок",
+        "двері",
+        "вікно"
+      ],
+      "correct": [
+        0
+      ]
+    },
+    {
+      "number": 13,
+      "text": "🟢 A1 · Що означає «teuer»?",
+      "options": [
+        "дорогий",
+        "дешевий",
+        "новий",
+        "важкий"
+      ],
+      "correct": [
+        0
+      ]
+    },
+    {
+      "number": 14,
+      "text": "🟢 A1 · Як сказати «Мені 25 років»?",
+      "options": [
+        "Ich bin 25 Jahre alt.",
+        "Ich habe 25 Jahre alt.",
+        "Mir ist 25 Jahre.",
+        "Ich habe 25 Jahre."
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Вік — з дієсловом sein: Ich bin … Jahre alt."
+    },
+    {
+      "number": 15,
+      "text": "🟢 A1 · Вставте пропущене:\nIch habe ___ Bruder.",
+      "options": [
+        "einen",
+        "ein",
+        "eine",
+        "einem"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "haben + Akkusativ, der Bruder → einen Bruder."
+    },
+    {
+      "number": 16,
+      "text": "🟢 A1 · Вставте пропущене:\nDas ist ___ Handy. Es ist neu.",
+      "options": [
+        "mein",
+        "meine",
+        "meinen",
+        "meiner"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "das Handy, Nominativ → mein Handy."
+    },
+    {
+      "number": 17,
+      "text": "🟢 A1 · Вставте пропущене:\nWo ___ ihr?",
+      "options": [
+        "wohnt",
+        "wohnen",
+        "wohnst",
+        "wohne"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "ihr → закінчення -t: ihr wohnt."
+    },
+    {
+      "number": 18,
+      "text": "🟢 A1 · Де правильний порядок слів?",
+      "options": [
+        "Morgen fahre ich nach Berlin.",
+        "Morgen ich fahre nach Berlin.",
+        "Morgen fahre nach Berlin ich.",
+        "Ich morgen fahre nach Berlin."
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Дієслово завжди на другому місці: Morgen fahre ich …"
+    },
+    {
+      "number": 19,
+      "text": "🟢 A1 · Вставте пропущене:\n___ wohnst du? — In Hamburg.",
+      "options": [
+        "Wo",
+        "Wohin",
+        "Woher",
+        "Wann"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Wo — де, wohin — куди, woher — звідки."
+    },
+    {
+      "number": 20,
+      "text": "🟢 A1 · Вставте пропущене:\n___ kommst du? — Aus Polen.",
+      "options": [
+        "Woher",
+        "Wo",
+        "Wohin",
+        "Wie"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Woher — звідки: aus Polen."
+    },
+    {
+      "number": 21,
+      "text": "🟢 A1 · Вставте пропущене:\nEr ___ gern Fußball.",
+      "options": [
+        "spielt",
+        "spielst",
+        "spiele",
+        "spielen"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "er → закінчення -t: er spielt."
+    },
+    {
+      "number": 22,
+      "text": "🟢 A1 · Вставте пропущене:\n___ du mir helfen?",
+      "options": [
+        "Kannst",
+        "Kann",
+        "Könnt",
+        "Kannt"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "können: ich kann, du kannst, er kann."
+    },
+    {
+      "number": 23,
+      "text": "🟢 A1 · Вставте пропущене:\nIch ___ heute nicht arbeiten, ich bin krank.",
+      "options": [
+        "kann",
+        "kannst",
+        "können",
+        "könnt"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "У модальних дієслів ich і er без закінчення: ich kann."
+    },
+    {
+      "number": 24,
+      "text": "🟢 A1 · 8:30 німецькою (розмовно):",
+      "options": [
+        "halb neun",
+        "halb acht",
+        "acht Uhr halb",
+        "Viertel nach acht"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "halb neun — «пів на дев'яту»: рахують до наступної години."
+    },
+    {
+      "number": 25,
+      "text": "🟢 A1 · Viertel vor drei — котра це година?",
+      "options": [
+        "2:45",
+        "3:15",
+        "2:15",
+        "3:45"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Viertel vor drei — за чверть третя."
+    },
+    {
+      "number": 26,
+      "text": "🟢 A1 · Як пишеться 21?",
+      "options": [
+        "einundzwanzig",
+        "zwanzigeins",
+        "einszwanzig",
+        "zwanzigundeins"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Одиниці йдуть перед десятками: ein-und-zwanzig."
+    },
+    {
+      "number": 27,
+      "text": "🟢 A1 · Яке число — siebzehn?",
+      "options": [
+        "17",
+        "70",
+        "7",
+        "27"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "siebzehn — 17, siebzig — 70."
+    },
+    {
+      "number": 28,
+      "text": "🟢 A1 · Вставте пропущене:\nAm Montag ___ ich ins Kino.",
+      "options": [
+        "gehe",
+        "gehst",
+        "geht",
+        "gehen"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "ich → закінчення -e: ich gehe."
+    },
+    {
+      "number": 29,
+      "text": "🟢 A1 · Вставте пропущене:\nIch wohne ___ Berlin.",
+      "options": [
+        "in",
+        "nach",
+        "zu",
+        "an"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Де живу? — in + місто: in Berlin."
+    },
+    {
+      "number": 30,
+      "text": "🟢 A1 · Вставте пропущене:\nIch fahre ___ Berlin.",
+      "options": [
+        "nach",
+        "in",
+        "zu",
+        "bei"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Куди? До міста чи країни без артикля — nach."
+    },
+    {
+      "number": 31,
+      "text": "🟢 A1 · Вставте пропущене:\nIch gehe ___ Arzt.",
+      "options": [
+        "zum",
+        "nach",
+        "in",
+        "bei"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "До людини — zu: zu dem → zum Arzt."
+    },
+    {
+      "number": 32,
+      "text": "🟢 A1 · Вставте пропущене:\nIch habe ___ Auto.",
+      "options": [
+        "kein",
+        "nicht",
+        "keine",
+        "nichts"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Іменник з ein заперечують через kein: ein Auto → kein Auto."
+    },
+    {
+      "number": 33,
+      "text": "🟢 A1 · Вставте пропущене:\nIch verstehe das ___.",
+      "options": [
+        "nicht",
+        "kein",
+        "keine",
+        "nein"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Дієслово заперечують через nicht."
+    },
+    {
+      "number": 34,
+      "text": "🟢 A1 · Вставте пропущене:\nHast du keine Zeit? — ___, ich habe Zeit.",
+      "options": [
+        "Doch",
+        "Ja",
+        "Nein",
+        "Nicht"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Doch — «та ні, якраз так»: заперечення на заперечне питання."
+    },
+    {
+      "number": 35,
+      "text": "🟢 A1 · Що означає «die Rechnung»?",
+      "options": [
+        "рахунок",
+        "меню",
+        "чайові",
+        "знижка"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Die Rechnung, bitte! — Рахунок, будь ласка!"
+    },
+    {
+      "number": 36,
+      "text": "🟢 A1 · Що означає «der Bahnhof»?",
+      "options": [
+        "вокзал",
+        "аеропорт",
+        "зупинка",
+        "ринок"
+      ],
+      "correct": [
+        0
+      ]
+    },
+    {
+      "number": 37,
+      "text": "🟢 A1 · Що означає «müde»?",
+      "options": [
+        "втомлений",
+        "голодний",
+        "хворий",
+        "злий"
+      ],
+      "correct": [
+        0
+      ]
+    },
+    {
+      "number": 38,
+      "text": "🟢 A1 · Як увічливо замовити в кафе?",
+      "options": [
+        "Ich hätte gern einen Kaffee.",
+        "Ich habe gern einen Kaffee.",
+        "Gib mir Kaffee.",
+        "Ich bin einen Kaffee."
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Ich hätte gern … — стандартне ввічливе прохання."
+    },
+    {
+      "number": 39,
+      "text": "🟢 A1 · Вставте пропущене:\nDu ___ gern Pizza.",
+      "options": [
+        "isst",
+        "esst",
+        "esse",
+        "essen"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "essen: ich esse, du isst, er isst — e змінюється на i."
+    },
+    {
+      "number": 40,
+      "text": "🟢 A1 · Вставте пропущене:\nEr ___ ein Buch.",
+      "options": [
+        "liest",
+        "lest",
+        "lesst",
+        "les"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "lesen: e → ie, du liest, er liest."
+    },
+    {
+      "number": 41,
+      "text": "🟢 A1 · Вставте пропущене:\nWas ___ du am Wochenende?",
+      "options": [
+        "machst",
+        "macht",
+        "mache",
+        "machen"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "du → закінчення -st: du machst."
+    },
+    {
+      "number": 42,
+      "text": "🟢 A1 · Вставте пропущене:\nDas ist meine Schwester. ___ heißt Anna.",
+      "options": [
+        "Sie",
+        "Er",
+        "Es",
+        "Ihr"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "die Schwester → sie."
+    },
+    {
+      "number": 43,
+      "text": "🟢 A1 · Який день іде після Dienstag?",
+      "options": [
+        "Mittwoch",
+        "Donnerstag",
+        "Montag",
+        "Freitag"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Montag, Dienstag, Mittwoch, Donnerstag …"
+    },
+    {
+      "number": 44,
+      "text": "🟢 A1 · Який місяць третій за рахунком?",
+      "options": [
+        "März",
+        "Mai",
+        "April",
+        "Juni"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Januar, Februar, März."
+    },
+    {
+      "number": 45,
+      "text": "🟢 A1 · Що означає «gelb»?",
+      "options": [
+        "жовтий",
+        "зелений",
+        "сірий",
+        "блакитний"
+      ],
+      "correct": [
+        0
+      ]
+    },
+    {
+      "number": 46,
+      "text": "🟢 A1 · Вставте пропущене:\nIch möchte ___ Tee, bitte.",
+      "options": [
+        "einen",
+        "ein",
+        "eine",
+        "einer"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "der Tee, Akkusativ → einen Tee."
+    },
+    {
+      "number": 47,
+      "text": "🟢 A1 · Вставте пропущене:\nAnna, ___ bitte langsamer!",
+      "options": [
+        "sprich",
+        "sprichst",
+        "sprecht",
+        "sprechst"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Імператив для du: форма без -st, зміна e → i лишається: sprich!"
+    },
+    {
+      "number": 48,
+      "text": "🟢 A1 · Брат мами німецькою — це…",
+      "options": [
+        "der Onkel",
+        "der Neffe",
+        "der Opa",
+        "der Schwager"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "der Onkel — дядько, der Neffe — племінник, der Schwager — шурин/зять."
+    },
+    {
+      "number": 49,
+      "text": "🟢 A1 · Вставте пропущене:\nWie viel ___ das?",
+      "options": [
+        "kostet",
+        "kosten",
+        "kostest",
+        "koste"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "das → як er/sie/es: das kostet. Основа на -t, тому -et."
+    },
+    {
+      "number": 50,
+      "text": "🟡 A2 · Вставте пропущене:\nDas Buch liegt ___ Tisch.",
+      "options": [
+        "auf dem",
+        "auf den",
+        "auf der",
+        "auf das"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Де? (wo) — Dativ: auf dem Tisch."
+    },
+    {
+      "number": 51,
+      "text": "🟡 A2 · Вставте пропущене:\nIch lege das Buch ___ Tisch.",
+      "options": [
+        "auf den",
+        "auf dem",
+        "auf der",
+        "auf die"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Куди? (wohin) — Akkusativ: auf den Tisch."
+    },
+    {
+      "number": 52,
+      "text": "🟡 A2 · Вставте пропущене:\nIch helfe ___ Mutter.",
+      "options": [
+        "meiner",
+        "meine",
+        "meinen",
+        "mein"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "helfen вимагає Dativ: meiner Mutter."
+    },
+    {
+      "number": 53,
+      "text": "🟡 A2 · Вставте пропущене:\nKannst du ___ das Buch geben?",
+      "options": [
+        "mir",
+        "mich",
+        "ich",
+        "mein"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Дати кому? — Dativ: mir."
+    },
+    {
+      "number": 54,
+      "text": "🟡 A2 · Вставте пропущене:\nIch warte ___ den Bus.",
+      "options": [
+        "auf",
+        "für",
+        "an",
+        "nach"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "warten auf + Akkusativ."
+    },
+    {
+      "number": 55,
+      "text": "🟡 A2 · Вставте пропущене:\nIch interessiere mich ___ Musik.",
+      "options": [
+        "für",
+        "an",
+        "auf",
+        "über"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "sich interessieren für + Akkusativ."
+    },
+    {
+      "number": 56,
+      "text": "🟡 A2 · Вставте пропущене:\nWir fahren ___ dem Zug.",
+      "options": [
+        "mit",
+        "bei",
+        "von",
+        "zu"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Транспортом — mit + Dativ."
+    },
+    {
+      "number": 57,
+      "text": "🟡 A2 · Вставте пропущене:\nIch komme gerade ___ der Arbeit.",
+      "options": [
+        "von",
+        "aus",
+        "bei",
+        "nach"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "З роботи — von der Arbeit."
+    },
+    {
+      "number": 58,
+      "text": "🟡 A2 · Вставте пропущене:\nSeit drei Jahren ___ ich in Köln.",
+      "options": [
+        "wohne",
+        "wohnte",
+        "habe gewohnt",
+        "werde wohnen"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "seit + Präsens: дія триває досі."
+    },
+    {
+      "number": 59,
+      "text": "🟡 A2 · Вставте пропущене:\nIch ___ nach Hause gegangen.",
+      "options": [
+        "bin",
+        "habe",
+        "war",
+        "werde"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Дієслова руху утворюють Perfekt із sein."
+    },
+    {
+      "number": 60,
+      "text": "🟡 A2 · Вставте пропущене:\nWir haben gestern Pizza ___.",
+      "options": [
+        "gegessen",
+        "geesst",
+        "gegesst",
+        "essen"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "essen — gegessen (неправильне дієслово)."
+    },
+    {
+      "number": 61,
+      "text": "🟡 A2 · Perfekt від «schreiben»:",
+      "options": [
+        "hat geschrieben",
+        "ist geschrieben",
+        "hat geschreibt",
+        "hat geschriebt"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "schreiben — schrieb — hat geschrieben."
+    },
+    {
+      "number": 62,
+      "text": "🟡 A2 · Partizip II від «bringen»:",
+      "options": [
+        "gebracht",
+        "gebringt",
+        "gebrungen",
+        "gebrachen"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "bringen — brachte — gebracht."
+    },
+    {
+      "number": 63,
+      "text": "🟡 A2 · Вставте пропущене:\nIch habe meinen Freund ___.",
+      "options": [
+        "angerufen",
+        "geanrufen",
+        "anrufen",
+        "angeruft"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Відокремлюваний префікс: an + ge + rufen = angerufen."
+    },
+    {
+      "number": 64,
+      "text": "🟡 A2 · Вставте пропущене:\nHast du die Hausaufgaben ___?",
+      "options": [
+        "gemacht",
+        "gemachen",
+        "macht",
+        "gemachte"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Правильне дієслово: ge- + основа + -t = gemacht."
+    },
+    {
+      "number": 65,
+      "text": "🟡 A2 · Partizip II від «besuchen»:",
+      "options": [
+        "besucht",
+        "gebesucht",
+        "besuchen",
+        "gebesuchen"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "З невідокремлюваним префіксом be- немає ge-: besucht."
+    },
+    {
+      "number": 66,
+      "text": "🟡 A2 · Partizip II від «studieren»:",
+      "options": [
+        "studiert",
+        "gestudiert",
+        "studieren",
+        "gestudieren"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Дієслова на -ieren — без ge-: studiert."
+    },
+    {
+      "number": 67,
+      "text": "🟡 A2 · Вставте пропущене:\nGestern ___ ich keine Zeit.",
+      "options": [
+        "hatte",
+        "hat",
+        "habte",
+        "hätte"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Präteritum від haben: ich hatte."
+    },
+    {
+      "number": 68,
+      "text": "🟡 A2 · Вставте пропущене:\nAls Kind ___ ich oft krank.",
+      "options": [
+        "war",
+        "ist",
+        "wäre",
+        "sei"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Präteritum від sein: ich war."
+    },
+    {
+      "number": 69,
+      "text": "🟡 A2 · Вставте пропущене:\nIch ___ gestern nicht kommen, weil ich arbeiten musste.",
+      "options": [
+        "konnte",
+        "kann",
+        "könnte",
+        "konntet"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Präteritum модальних дієслів: ich konnte, без умлаута."
+    },
+    {
+      "number": 70,
+      "text": "🟡 A2 · Ich bleibe zu Hause, … Як правильно?",
+      "options": [
+        "weil ich krank bin",
+        "weil ich bin krank",
+        "weil bin ich krank",
+        "weil krank ich bin"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Після weil дієслово йде в кінець."
+    },
+    {
+      "number": 71,
+      "text": "🟡 A2 · Вставте пропущене:\nIch bleibe zu Hause, ___ ich bin krank.",
+      "options": [
+        "denn",
+        "weil",
+        "dass",
+        "obwohl"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Після denn звичайний порядок слів. З weil було б «weil ich krank bin»."
+    },
+    {
+      "number": 72,
+      "text": "🟡 A2 · Вставте пропущене:\nIch glaube, ___ er recht hat.",
+      "options": [
+        "dass",
+        "das",
+        "ob",
+        "wenn"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "dass — «що» (сполучник), das — артикль або «це»."
+    },
+    {
+      "number": 73,
+      "text": "🟡 A2 · Вставте пропущене:\nEr fragt, ___ ich mitkomme.",
+      "options": [
+        "ob",
+        "dass",
+        "denn",
+        "als"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Непряме питання «чи» — ob."
+    },
+    {
+      "number": 74,
+      "text": "🟡 A2 · Вставте пропущене:\n___ ich jung war, habe ich in Wien gewohnt.",
+      "options": [
+        "Als",
+        "Wenn",
+        "Wann",
+        "Wo"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Одноразове в минулому — als, повторюване чи теперішнє — wenn."
+    },
+    {
+      "number": 75,
+      "text": "🟡 A2 · Вставте пропущене:\n___ ich Zeit habe, lese ich.",
+      "options": [
+        "Wenn",
+        "Als",
+        "Wann",
+        "Ob"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Коли/якщо (повторюється, у теперішньому) — wenn. Wann — лише в питаннях."
+    },
+    {
+      "number": 76,
+      "text": "🟡 A2 · Вставте пропущене:\nEr ist ___ als sein Bruder.",
+      "options": [
+        "größer",
+        "großer",
+        "mehr groß",
+        "am größten"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Вищий ступінь: groß → größer."
+    },
+    {
+      "number": 77,
+      "text": "🟡 A2 · Вищий ступінь від «gut»:",
+      "options": [
+        "besser",
+        "guter",
+        "mehr gut",
+        "am besten"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "gut — besser — am besten."
+    },
+    {
+      "number": 78,
+      "text": "🟡 A2 · Вставте пропущене:\nIch trinke ___ Tee als Kaffee.",
+      "options": [
+        "lieber",
+        "gerner",
+        "mehr gern",
+        "am liebsten"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "gern — lieber — am liebsten."
+    },
+    {
+      "number": 79,
+      "text": "🟡 A2 · Вставте пропущене:\nBerlin ist so groß ___ Paris.",
+      "options": [
+        "wie",
+        "als",
+        "wann",
+        "dann"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "so … wie — такий самий, як. als — після вищого ступеня."
+    },
+    {
+      "number": 80,
+      "text": "🟡 A2 · Вставте пропущене:\nDas ist ein ___ Auto.",
+      "options": [
+        "neues",
+        "neue",
+        "neuer",
+        "neuen"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "ein + середній рід, Nominativ: ein neues Auto."
+    },
+    {
+      "number": 81,
+      "text": "🟡 A2 · Вставте пропущене:\nIch habe einen ___ Hund.",
+      "options": [
+        "kleinen",
+        "kleiner",
+        "kleines",
+        "kleine"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Akkusativ чоловічого роду: einen kleinen Hund."
+    },
+    {
+      "number": 82,
+      "text": "🟡 A2 · Вставте пропущене:\nDer ___ Mann ist mein Lehrer.",
+      "options": [
+        "alte",
+        "alter",
+        "alten",
+        "altes"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Після der у Nominativ: der alte Mann."
+    },
+    {
+      "number": 83,
+      "text": "🟡 A2 · Вставте пропущене:\nIch gebe ___ Kindern Schokolade.",
+      "options": [
+        "den",
+        "die",
+        "der",
+        "dem"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Dativ множини: den Kindern (і -n у кінці)."
+    },
+    {
+      "number": 84,
+      "text": "🟡 A2 · Вставте пропущене:\nHier ___ man nicht rauchen.",
+      "options": [
+        "darf",
+        "dürft",
+        "dürfen",
+        "darfst"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "nicht dürfen — не можна. man → як er: man darf."
+    },
+    {
+      "number": 85,
+      "text": "🟡 A2 · «Du musst nicht kommen» означає:",
+      "options": [
+        "Можеш не приходити",
+        "Тобі не можна приходити",
+        "Ти мусиш прийти",
+        "Ти не можеш прийти"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "nicht müssen — «не обов'язково». «Не можна» — nicht dürfen."
+    },
+    {
+      "number": 86,
+      "text": "🟡 A2 · Вставте пропущене:\nIch freue ___ auf den Urlaub.",
+      "options": [
+        "mich",
+        "mir",
+        "sich",
+        "dich"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Зворотний займенник для ich в Akkusativ — mich."
+    },
+    {
+      "number": 87,
+      "text": "🟡 A2 · Вставте пропущене:\nEr wäscht ___ die Hände.",
+      "options": [
+        "sich",
+        "ihm",
+        "ihn",
+        "er"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Зворотний займенник для er — sich."
+    },
+    {
+      "number": 88,
+      "text": "🟡 A2 · Вставте пропущене:\nIch putze mir ___ Zähne.",
+      "options": [
+        "die",
+        "den",
+        "der",
+        "das"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "der Zahn — die Zähne, Akkusativ множини: die."
+    },
+    {
+      "number": 89,
+      "text": "🟡 A2 · Де правильний порядок слів?",
+      "options": [
+        "Ich stehe um 7 Uhr auf.",
+        "Ich aufstehe um 7 Uhr.",
+        "Ich stehe auf um 7 Uhr.",
+        "Ich um 7 Uhr aufstehe."
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Відокремлюваний префікс іде в кінець: aufstehen → Ich stehe … auf."
+    },
+    {
+      "number": 90,
+      "text": "🟡 A2 · Що означає «einkaufen»?",
+      "options": [
+        "робити покупки",
+        "продавати",
+        "платити",
+        "міняти"
+      ],
+      "correct": [
+        0
+      ]
+    },
+    {
+      "number": 91,
+      "text": "🟡 A2 · Що означає «sich erkälten»?",
+      "options": [
+        "застудитися",
+        "зігрітися",
+        "обпектися",
+        "здивуватися"
+      ],
+      "correct": [
+        0
+      ]
+    },
+    {
+      "number": 92,
+      "text": "🟡 A2 · Що означає «die Wohnung»?",
+      "options": [
+        "квартира",
+        "вулиця",
+        "кухня",
+        "поверх"
+      ],
+      "correct": [
+        0
+      ]
+    },
+    {
+      "number": 93,
+      "text": "🟡 A2 · Що означає «der Termin»?",
+      "options": [
+        "зустріч за записом, прийом",
+        "науковий термін",
+        "іспит",
+        "зарплата"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Хибний друг! einen Termin beim Arzt haben — бути записаним до лікаря."
+    },
+    {
+      "number": 94,
+      "text": "🟡 A2 · Що означає «bekommen»?",
+      "options": [
+        "отримувати",
+        "ставати",
+        "приходити",
+        "купувати"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "bekommen — отримувати, не плутати з англійським become (це werden)."
+    },
+    {
+      "number": 95,
+      "text": "🟡 A2 · Вставте пропущене:\nEs regnet. Nimm ___ Regenschirm mit!",
+      "options": [
+        "deinen",
+        "dein",
+        "deine",
+        "deinem"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "der Regenschirm, Akkusativ → deinen."
+    },
+    {
+      "number": 96,
+      "text": "🟡 A2 · Як увічливо запитати дорогу?",
+      "options": [
+        "Entschuldigung, wie komme ich zum Bahnhof?",
+        "Wo du Bahnhof?",
+        "Sag mir Bahnhof!",
+        "Entschuldigung, wie gehe ich Bahnhof?"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Wie komme ich zum/zur …? — як дістатися до …"
+    },
+    {
+      "number": 97,
+      "text": "🟡 A2 · Вставте пропущене:\nWem gehört das Handy? — Es gehört ___.",
+      "options": [
+        "mir",
+        "mich",
+        "ich",
+        "mein"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "gehören + Dativ: es gehört mir."
+    },
+    {
+      "number": 98,
+      "text": "🟡 A2 · Вставте пропущене:\nWir treffen uns ___ 18 Uhr.",
+      "options": [
+        "um",
+        "am",
+        "im",
+        "an"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Час за годинником — um, день — am, місяць і сезон — im."
+    },
+    {
+      "number": 99,
+      "text": "🟡 A2 · Вставте пропущене:\nIch habe ___ Juli Geburtstag.",
+      "options": [
+        "im",
+        "am",
+        "um",
+        "zu"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Місяці — im: im Juli."
+    },
+    {
+      "number": 100,
+      "text": "🟡 A2 · Вставте пропущене:\n___ Wochenende fahren wir weg.",
+      "options": [
+        "Am",
+        "Im",
+        "Um",
+        "In"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "am Wochenende — на вихідних."
+    },
+    {
+      "number": 101,
+      "text": "🟡 A2 · Вставте пропущене:\nIch wohne hier ___ zwei Jahren.",
+      "options": [
+        "seit",
+        "vor",
+        "für",
+        "ab"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "seit + Dativ — відтоді й досі."
+    },
+    {
+      "number": 102,
+      "text": "🟡 A2 · Вставте пропущене:\nIch war ___ zwei Wochen in Italien.",
+      "options": [
+        "vor",
+        "seit",
+        "ab",
+        "um"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "vor + Dativ — «тому»: vor zwei Wochen — два тижні тому."
+    },
+    {
+      "number": 103,
+      "text": "🟡 A2 · Вставте пропущене:\nMorgen ___ es regnen.",
+      "options": [
+        "wird",
+        "werden",
+        "wirst",
+        "wurde"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Futur I: werden + інфінітив: es wird regnen."
+    },
+    {
+      "number": 104,
+      "text": "🔴 B1 · Вставте пропущене:\nWenn ich mehr Geld hätte, ___ ich ein Haus kaufen.",
+      "options": [
+        "würde",
+        "werde",
+        "wurde",
+        "wird"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Нереальна умова: Konjunktiv II, würde + інфінітив."
+    },
+    {
+      "number": 105,
+      "text": "🔴 B1 · Вставте пропущене:\nWenn ich Zeit ___, käme ich mit.",
+      "options": [
+        "hätte",
+        "habe",
+        "hatte",
+        "hat"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Konjunktiv II від haben — hätte."
+    },
+    {
+      "number": 106,
+      "text": "🔴 B1 · Найввічливіше прохання:",
+      "options": [
+        "Könnten Sie mir bitte helfen?",
+        "Helfen Sie mir!",
+        "Sie helfen mir.",
+        "Konnten Sie mir helfen?"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Konjunktiv II (könnten) робить прохання особливо ввічливим. konnten — просто минулий час."
+    },
+    {
+      "number": 107,
+      "text": "🔴 B1 · Вставте пропущене:\nIch wünschte, ich ___ fliegen.",
+      "options": [
+        "könnte",
+        "kann",
+        "konnte",
+        "können"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Нереальне бажання — Konjunktiv II: könnte."
+    },
+    {
+      "number": 108,
+      "text": "🔴 B1 · Вставте пропущене:\nAn deiner Stelle ___ ich zum Arzt gehen.",
+      "options": [
+        "würde",
+        "werde",
+        "wurde",
+        "wäre"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Порада «на твоєму місці я б…» — würde + інфінітив."
+    },
+    {
+      "number": 109,
+      "text": "🔴 B1 · Вставте пропущене:\nDas Haus ___ 1900 gebaut.",
+      "options": [
+        "wurde",
+        "wird",
+        "hat",
+        "würde"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Passiv Präteritum: wurde + Partizip II."
+    },
+    {
+      "number": 110,
+      "text": "🔴 B1 · Вставте пропущене:\nHier ___ Deutsch gesprochen.",
+      "options": [
+        "wird",
+        "werden",
+        "wirst",
+        "hat"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Passiv Präsens: wird + Partizip II, Deutsch — однина."
+    },
+    {
+      "number": 111,
+      "text": "🔴 B1 · Вставте пропущене:\nDer Brief ist gestern geschrieben ___.",
+      "options": [
+        "worden",
+        "geworden",
+        "werden",
+        "wurde"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Passiv Perfekt: ist + Partizip II + worden (не geworden)."
+    },
+    {
+      "number": 112,
+      "text": "🔴 B1 · Вставте пропущене:\nDer Mann, ___ dort steht, ist mein Chef.",
+      "options": [
+        "der",
+        "den",
+        "dem",
+        "das"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Рід — від слова Mann, відмінок — з підрядного: хто стоїть? — Nominativ: der."
+    },
+    {
+      "number": 113,
+      "text": "🔴 B1 · Вставте пропущене:\nDie Frau, ___ ich geholfen habe, ist nett.",
+      "options": [
+        "der",
+        "die",
+        "den",
+        "dessen"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "helfen + Dativ, жіночий рід → der."
+    },
+    {
+      "number": 114,
+      "text": "🔴 B1 · Вставте пропущене:\nDas Buch, ___ ich lese, ist spannend.",
+      "options": [
+        "das",
+        "dem",
+        "der",
+        "den"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "lesen + Akkusativ, середній рід → das."
+    },
+    {
+      "number": 115,
+      "text": "🔴 B1 · Вставте пропущене:\nDas ist der Kollege, ___ Auto gestohlen wurde.",
+      "options": [
+        "dessen",
+        "deren",
+        "dem",
+        "der"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "«Чий» для чоловічого й середнього роду — dessen, для жіночого й множини — deren."
+    },
+    {
+      "number": 116,
+      "text": "🔴 B1 · Вставте пропущене:\nDie Leute, mit ___ ich arbeite, sind freundlich.",
+      "options": [
+        "denen",
+        "den",
+        "die",
+        "deren"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Dativ множини відносного займенника — denen."
+    },
+    {
+      "number": 117,
+      "text": "🔴 B1 · Вставте пропущене:\nDas ist das Auto ___ Vaters.",
+      "options": [
+        "meines",
+        "meinem",
+        "meinen",
+        "mein"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Genitiv чоловічого роду: meines Vaters."
+    },
+    {
+      "number": 118,
+      "text": "🔴 B1 · Вставте пропущене:\n___ er krank war, ist er zur Arbeit gegangen.",
+      "options": [
+        "Obwohl",
+        "Weil",
+        "Damit",
+        "Deshalb"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "obwohl — хоча: поступка, дієслово в кінці."
+    },
+    {
+      "number": 119,
+      "text": "🔴 B1 · Вставте пропущене:\n___ des Regens sind wir am Strand geblieben.",
+      "options": [
+        "Trotz",
+        "Wegen",
+        "Statt",
+        "Innerhalb"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "trotz + Genitiv — попри."
+    },
+    {
+      "number": 120,
+      "text": "🔴 B1 · Вставте пропущене:\nIch spare Geld, ___ meine Kinder studieren können.",
+      "options": [
+        "damit",
+        "um",
+        "zu",
+        "deshalb"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "damit — щоб, коли в підрядному свій підмет."
+    },
+    {
+      "number": 121,
+      "text": "🔴 B1 · Вставте пропущене:\nIch lerne Deutsch, um in Deutschland ___.",
+      "options": [
+        "zu arbeiten",
+        "arbeiten",
+        "arbeite",
+        "zu arbeite"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "um … zu + інфінітив — щоб."
+    },
+    {
+      "number": 122,
+      "text": "🔴 B1 · Вставте пропущене:\nEs ist wichtig, regelmäßig Sport ___.",
+      "options": [
+        "zu treiben",
+        "treiben",
+        "getrieben",
+        "zu treibt"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Після «es ist wichtig» — zu + інфінітив."
+    },
+    {
+      "number": 123,
+      "text": "🔴 B1 · Вставте пропущене:\nIch habe vergessen, dich ___.",
+      "options": [
+        "anzurufen",
+        "zu anrufen",
+        "anrufen",
+        "anzurufe"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "zu стає між префіксом і коренем: anzurufen."
+    },
+    {
+      "number": 124,
+      "text": "🔴 B1 · Вставте пропущене:\nJe mehr ich übe, ___ besser spreche ich.",
+      "options": [
+        "desto",
+        "als",
+        "so",
+        "wie"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "je … desto (або umso) — чим …, тим."
+    },
+    {
+      "number": 125,
+      "text": "🔴 B1 · Er spricht ___ Deutsch ___ Englisch. Що підходить?",
+      "options": [
+        "sowohl … als auch",
+        "entweder … und",
+        "weder … oder",
+        "nicht nur … und"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "sowohl … als auch — як …, так і."
+    },
+    {
+      "number": 126,
+      "text": "🔴 B1 · Ich trinke ___ Kaffee ___ Tee, nur Wasser. Що підходить?",
+      "options": [
+        "weder … noch",
+        "entweder … oder",
+        "sowohl … als auch",
+        "nicht … sondern"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "weder … noch — ні …, ні."
+    },
+    {
+      "number": 127,
+      "text": "🔴 B1 · Вставте пропущене:\nDas ist nicht mein Buch, ___ deins.",
+      "options": [
+        "sondern",
+        "aber",
+        "oder",
+        "denn"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "«А» після заперечення — sondern."
+    },
+    {
+      "number": 128,
+      "text": "🔴 B1 · Вставте пропущене:\nNachdem er gegessen ___, ging er spazieren.",
+      "options": [
+        "hatte",
+        "hat",
+        "war",
+        "habe"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Після nachdem — Plusquamperfekt: hatte + Partizip II."
+    },
+    {
+      "number": 129,
+      "text": "🔴 B1 · Вставте пропущене:\nEr tut so, als ___ er alles wüsste.",
+      "options": [
+        "ob",
+        "wenn",
+        "dass",
+        "wie"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "als ob + Konjunktiv II — ніби."
+    },
+    {
+      "number": 130,
+      "text": "🔴 B1 · Вставте пропущене:\nIch freue mich schon ___ das nächste Wochenende.",
+      "options": [
+        "auf",
+        "über",
+        "an",
+        "von"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "sich freuen auf — про майбутнє, über — про те, що вже сталося."
+    },
+    {
+      "number": 131,
+      "text": "🔴 B1 · Вставте пропущене:\nIch denke oft ___ meine Kindheit.",
+      "options": [
+        "an",
+        "über",
+        "von",
+        "auf"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "denken an + Akkusativ."
+    },
+    {
+      "number": 132,
+      "text": "🔴 B1 · Вставте пропущене:\n___ wartest du? — Auf den Bus.",
+      "options": [
+        "Worauf",
+        "Wofür",
+        "Woran",
+        "Wovon"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "warten auf → worauf."
+    },
+    {
+      "number": 133,
+      "text": "🔴 B1 · Вставте пропущене:\nDas hängt ___ Wetter ab.",
+      "options": [
+        "vom",
+        "am",
+        "beim",
+        "zum"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "abhängen von + Dativ: von dem → vom."
+    },
+    {
+      "number": 134,
+      "text": "🔴 B1 · Вставте пропущене:\nIch bin ___ Fußball nicht interessiert.",
+      "options": [
+        "an",
+        "für",
+        "auf",
+        "über"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "interessiert sein an + Dativ, але sich interessieren für."
+    },
+    {
+      "number": 135,
+      "text": "🔴 B1 · Вставте пропущене:\nEr hat sich ___ den Lärm beschwert.",
+      "options": [
+        "über",
+        "auf",
+        "an",
+        "um"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "sich beschweren über + Akkusativ — скаржитися на."
+    },
+    {
+      "number": 136,
+      "text": "🔴 B1 · Вставте пропущене:\nMit ___ Freunden fahre ich in den Urlaub.",
+      "options": [
+        "guten",
+        "gute",
+        "guter",
+        "gutes"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Dativ множини без артикля: guten Freunden."
+    },
+    {
+      "number": 137,
+      "text": "🔴 B1 · Вставте пропущене:\nIch wohne in einer ___ Wohnung.",
+      "options": [
+        "kleinen",
+        "kleine",
+        "kleiner",
+        "kleines"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "in + Dativ (де?), після einer — kleinen."
+    },
+    {
+      "number": 138,
+      "text": "🔴 B1 · Вставте пропущене:\nEr trinkt gern ___ Kaffee.",
+      "options": [
+        "schwarzen",
+        "schwarzer",
+        "schwarzes",
+        "schwarze"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Без артикля, Akkusativ чоловічого роду: schwarzen Kaffee."
+    },
+    {
+      "number": 139,
+      "text": "🔴 B1 · Вставте пропущене:\nIch kenne den ___ nicht.",
+      "options": [
+        "Studenten",
+        "Student",
+        "Studentes",
+        "Studente"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "n-відміна: der Student → den Studenten."
+    },
+    {
+      "number": 140,
+      "text": "🔴 B1 · Вставте пропущене:\nIch habe mit dem ___ gesprochen.",
+      "options": [
+        "Kollegen",
+        "Kollege",
+        "Kolleges",
+        "Kollegs"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "n-відміна: der Kollege → mit dem Kollegen."
+    },
+    {
+      "number": 141,
+      "text": "🔴 B1 · Що означає «sich bewerben»?",
+      "options": [
+        "подавати заявку (на роботу)",
+        "звільнятися",
+        "скаржитися",
+        "знайомитися"
+      ],
+      "correct": [
+        0
+      ]
+    },
+    {
+      "number": 142,
+      "text": "🔴 B1 · Що означає «die Kündigung»?",
+      "options": [
+        "звільнення, розірвання договору",
+        "підвищення",
+        "відпустка",
+        "співбесіда"
+      ],
+      "correct": [
+        0
+      ]
+    },
+    {
+      "number": 143,
+      "text": "🔴 B1 · «Ich verstehe nur Bahnhof» означає:",
+      "options": [
+        "Я нічого не розумію",
+        "Я чекаю на потяг",
+        "Я розумію лише просте",
+        "Я заблукав на вокзалі"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Ідіома: «розумію тільки вокзал» — нічого не розумію."
+    },
+    {
+      "number": 144,
+      "text": "🔴 B1 · «Ich drücke dir die Daumen» означає:",
+      "options": [
+        "Тримаю за тебе кулаки",
+        "Натискаю тобі кнопку",
+        "Я з тобою сперечаюся",
+        "Тисну тобі руку"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Німці «тиснуть великі пальці» на удачу."
+    },
+    {
+      "number": 145,
+      "text": "🔴 B1 · «Das ist nicht mein Bier» означає:",
+      "options": [
+        "Це не моя справа",
+        "Я не п'ю пиво",
+        "Це не моє замовлення",
+        "Мені це не подобається"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Ідіома: «не моє пиво» — не мій клопіт."
+    },
+    {
+      "number": 146,
+      "text": "🔴 B1 · Що означає «eigentlich»?",
+      "options": [
+        "взагалі-то, насправді",
+        "власний",
+        "звісно",
+        "нарешті"
+      ],
+      "correct": [
+        0
+      ]
+    },
+    {
+      "number": 147,
+      "text": "🔴 B1 · Вставте пропущене:\nEs lohnt sich, das Museum ___ besuchen.",
+      "options": [
+        "zu",
+        "um",
+        "für",
+        "damit"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "es lohnt sich + zu + інфінітив — варто."
+    },
+    {
+      "number": 148,
+      "text": "🔴 B1 · Вставте пропущене:\nIch lasse mein Auto ___.",
+      "options": [
+        "reparieren",
+        "zu reparieren",
+        "repariert",
+        "repariere"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "lassen + інфінітив без zu: віддати машину в ремонт."
+    },
+    {
+      "number": 149,
+      "text": "🔴 B1 · Вставте пропущене:\nWarte hier, ___ ich zurückkomme.",
+      "options": [
+        "bis",
+        "seit",
+        "als",
+        "ob"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "bis — доки не, аж поки."
+    },
+    {
+      "number": 150,
+      "text": "🔴 B1 · Вставте пропущене:\nEr ist Arzt ___.",
+      "options": [
+        "geworden",
+        "worden",
+        "gewordet",
+        "werden"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "werden «ставати» в Perfekt: ist geworden. worden — лише в пасиві."
+    }
+  ]
+}

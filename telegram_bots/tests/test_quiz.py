@@ -15,7 +15,7 @@ from telegram_bots.tests.conftest import FakeRandom, make_user, memes_catalog
 
 
 def test_all_disciplines_load():
-    assert {"ukr", "geo", "bio", "mix", "mlbb", "mlbb2", "accounting", "welding"} <= set(quiz.disciplines())
+    assert {"ukr", "geo", "bio", "mix", "mlbb", "mlbb2", "accounting", "welding", "deutsch"} <= set(quiz.disciplines())
     # every text topic has the same number of questions, so their seasons last about as long
     text_topics = [discipline for discipline in quiz.disciplines().values() if not discipline.has_photos]
     assert {len(discipline.questions) for discipline in text_topics} == {150}
