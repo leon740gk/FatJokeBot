@@ -54,6 +54,8 @@ class Settings:
     who_poll_enabled: bool = True
     # the weekly summary in the main chat on Sundays at 20:00 Kyiv time
     weekly_summary_enabled: bool = True
+    # the top 3 by XP earned in the past month, for a giveaway, in the main chat on the 1st at 12:00 Kyiv time
+    monthly_summary_enabled: bool = True
     # birthday greetings in the main chat at 09:00 Kyiv time; /birthday and /birthdays work anyway
     birthdays_enabled: bool = True
     # gaming news in the main chat at 10:00 Kyiv time, for a bot with feeds in its news_data.py
@@ -97,6 +99,7 @@ def load_settings(bot, environ=None):
         quote_of_the_day_enabled=_flag(get("QUOTE_OF_THE_DAY_ENABLED"), default=True),
         who_poll_enabled=_flag(get("WHO_POLL_ENABLED"), default=True),
         weekly_summary_enabled=_flag(get("WEEKLY_SUMMARY_ENABLED"), default=True),
+        monthly_summary_enabled=_flag(get("MONTHLY_SUMMARY_ENABLED"), default=True),
         birthdays_enabled=_flag(get("BIRTHDAYS_ENABLED"), default=True),
         news_enabled=_flag(get("NEWS_ENABLED"), default=True),
         daily_question_enabled=_flag(get("DAILY_QUESTION_ENABLED"), default=True),

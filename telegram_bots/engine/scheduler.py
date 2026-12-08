@@ -30,6 +30,7 @@ from telegram_bots.engine.services import (
     chat_games,
     duel,
     loot,
+    monthly,
     news,
     quiz,
     quotes,
@@ -233,6 +234,13 @@ async def weekly_summary(bot, db, chat_id):
     await bot.send_message(chat_id, weekly.format_week(week))
 
 
+@chat_job
+async def monthly_summary(bot, db, chat_id):
+    month = monthly.previous_month(monthly.today_in_kyiv())
+    rows = monthly.standings(db, month, excluded=await monthly.admin_ids(bot, chat_id))
+    await bot.send_message(chat_id, monthly.format_summary(month, rows))
+
+
 async def start_who_poll(bot, db, chat_id, rng=random):
     """Sends a "Кто из нас…" poll with the chat members; returns its message_id, None with fewer than two people."""
     options = who.pick_options(users_db.get_member_profiles(db), rng)
@@ -417,6 +425,7 @@ def create_scheduler(
     quiet_hours=None,
     quote_of_the_day_enabled=False,
     weekly_summary_enabled=False,
+    monthly_summary_enabled=False,
     who_poll_enabled=False,
     birthdays_enabled=False,
     news_enabled=False,
@@ -520,6 +529,18 @@ def create_scheduler(
             day_of_week="sun",
             hour=20,
             minute=0,
+            kwargs={"bot": bot, "db": db, "chat_id": chat_id},
+        )
+    if monthly_summary_enabled:
+        # the top 3 of the past month for the giveaway; a restart around noon must not lose it
+        scheduler.add_job(
+            monthly_summary,
+            "cron",
+            day=1,
+            hour=12,
+            minute=0,
+            misfire_grace_time=6 * 60 * 60,
+            coalesce=True,
             kwargs={"bot": bot, "db": db, "chat_id": chat_id},
         )
     if miss_you_enabled:

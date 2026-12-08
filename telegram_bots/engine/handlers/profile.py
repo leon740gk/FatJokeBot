@@ -1,6 +1,7 @@
 from datetime import datetime
 
 from aiogram import Router
+from aiogram.enums import ChatType
 from aiogram.filters import Command
 from aiogram.types import Message
 
@@ -8,7 +9,7 @@ from telegram_bots.engine.content import kb
 from telegram_bots.engine.db import achievements as achievements_db
 from telegram_bots.engine.db import users as users_db
 from telegram_bots.engine.scheduler import KYIV
-from telegram_bots.engine.services import achievements, weekly
+from telegram_bots.engine.services import achievements, monthly, weekly
 from telegram_bots.engine.services.people import is_person
 
 router = Router(name="profile")
@@ -44,3 +45,12 @@ async def ranks_command(message: Message, db):
 async def week_command(message: Message, db):
     # the same summary the bot sends on Sundays, for the last 7 days up to now
     await message.answer(weekly.format_week(weekly.collect(db, message.chat.id, datetime.now(KYIV).date())))
+
+
+@router.message(Command("month"))
+async def month_command(message: Message, db, settings):
+    # admins are out of the giveaway: those of this chat, or of the main chat when asked in private
+    chat_id = settings.main_chat_id if message.chat.type == ChatType.PRIVATE else message.chat.id
+    excluded = await monthly.admin_ids(message.bot, chat_id) if chat_id else set()
+    month = monthly.today_in_kyiv()
+    await message.answer(monthly.format_current(month, monthly.standings(db, month, excluded=excluded)))

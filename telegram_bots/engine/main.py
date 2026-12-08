@@ -105,6 +105,7 @@ async def main(settings):
         quiet_hours=parse_quiet_hours(settings.quiz_quiet_hours),
         quote_of_the_day_enabled=settings.quote_of_the_day_enabled,
         weekly_summary_enabled=settings.weekly_summary_enabled,
+        monthly_summary_enabled=settings.monthly_summary_enabled,
         who_poll_enabled=settings.who_poll_enabled,
         birthdays_enabled=settings.birthdays_enabled,
         news_enabled=settings.news_enabled,
