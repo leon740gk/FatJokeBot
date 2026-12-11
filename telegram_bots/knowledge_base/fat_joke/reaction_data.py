@@ -155,6 +155,7 @@ special_sticker_responses = {
 
 commands_responses = {
     "help": """
+/ask - поболтать со мной: /ask и вопрос, ещё можно позвать через @ или ответить на моё сообщение. Отвечает ИИ Claude, ему уходят вопрос и последние сообщения чата
 /stream - узнать, когда следующий стрим.
 /show_iq - узнать уровень IQ группы.
 /quiz - вопрос викторины: выбрать тему кнопкой или сразу /quiz мобла, /quiz бух. Отвечает только тот, кто вызвал; есть дневной лимит вопросов на человека
@@ -194,6 +195,7 @@ message_reactions = []
 
 # the command menu Telegram shows when typing "/", the bot sends it on every start
 bot_commands = {
+    "ask": "Поболтать с ботом",
     "quiz": "Вопрос викторины",
     "show_leaders": "Лидеры сезона викторины",
     "leaders": "Лидеры по всем темам",

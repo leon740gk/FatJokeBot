@@ -100,3 +100,8 @@ def save_anon(db, user_id, day, chat_id, message_id):
         "INSERT INTO AnonMessages (telegram_id, day, chat_id, message_id) VALUES (?, ?, ?, ?)",
         (user_id, day, chat_id, message_id),
     )
+
+
+def is_anon(db, chat_id, message_id):
+    row = db.fetch_one("SELECT 1 FROM AnonMessages WHERE chat_id = ? AND message_id = ?", (chat_id, message_id))
+    return bool(row)

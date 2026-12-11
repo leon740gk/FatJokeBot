@@ -49,6 +49,7 @@ REQUIRED = {
         # emojis the bot now and then puts on ordinary messages; empty turns it off
         "message_reactions",
     ),
+    "ai_data": ("own_name", "about_replied", "system_prompt"),
     "random_phrases": ("random_phrase_groups",),
     "timer_data": ("bam_title", "clocks"),
     "who_data": ("prefix", "who_questions", "spicy_questions"),

@@ -1,5 +1,5 @@
 import os
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from pathlib import Path
 
 from dotenv import load_dotenv
@@ -70,6 +70,13 @@ class Settings:
     reactions_enabled: bool = True
     # /anon in a private chat with the bot posts the text to the main chat without a name
     anon_enabled: bool = False
+    # Claude answers /ask, mentions and replies in the main chat; off without an API key
+    ai_enabled: bool = True
+    anthropic_api_key: str = field(default="", repr=False)
+    ai_model: str = "claude-haiku-5-5"
+    # answers a day (Kyiv time) for one person and for the whole chat, 0 means no limit
+    ai_daily_limit: int = 20
+    ai_chat_daily_limit: int = 100
 
     @property
     def env_prefix(self):
@@ -108,6 +115,12 @@ def load_settings(bot, environ=None):
         tonight_poll_enabled=_flag(get("TONIGHT_POLL_ENABLED"), default=True),
         reactions_enabled=_flag(get("REACTIONS_ENABLED"), default=True),
         anon_enabled=_flag(get("ANON_ENABLED")),
+        ai_enabled=_flag(get("AI_ENABLED"), default=True),
+        # one key for every bot, or a bot's own
+        anthropic_api_key=get("ANTHROPIC_API_KEY") or environ.get("ANTHROPIC_API_KEY", ""),
+        ai_model=get("AI_MODEL") or "claude-haiku-5-5",
+        ai_daily_limit=int(get("AI_DAILY_LIMIT") or 20),
+        ai_chat_daily_limit=int(get("AI_CHAT_DAILY_LIMIT") or 100),
     )
 
 

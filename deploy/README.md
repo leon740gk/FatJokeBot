@@ -106,6 +106,8 @@ journalctl -u fat-joke -f    # логи; выход Ctrl+C
 
 Если поменял `.env`, нужно перезапустить: `sudo systemctl restart fat-joke`.
 
+Чтобы бот болтал через Claude, впиши в `.env` ключ с platform.claude.com: `ANTHROPIC_API_KEY=...` (один на всех ботов) и перезапусти сервисы.
+
 ## Второй бот: ServoSkull
 
 Код у ботов общий (`telegram_bots/engine`), у каждого свои тексты (`telegram_bots/knowledge_base/<бот>/`),

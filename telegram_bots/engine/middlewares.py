@@ -102,6 +102,17 @@ class UserActivityMiddleware(BaseMiddleware):
         return result
 
 
+class ChatMemoryMiddleware(BaseMiddleware):
+    """Keeps the last messages of the chat for Claude, when it is on there."""
+
+    async def __call__(self, handler, event, data):
+        ai = data.get("ai")
+        if ai and ai.serves(event.chat.id) and event.text and not event.text.startswith("/"):
+            if event.from_user and is_person(event.from_user):
+                ai.memory.add(event.chat.id, event.message_id, display_name(event.from_user), event.text)
+        return await handler(event, data)
+
+
 async def announce_achievements(bot, db, chat_id, user):
     # the rank-up from the loot itself is shown on the loot message, here only the one from the achievements
     old_points = achievements.battle_points(db, user.id)

@@ -15,6 +15,7 @@ from telegram_bots.engine.db.backup import backup_if_stale
 from telegram_bots.engine.db.connection import Database
 from telegram_bots.engine.db.schema import init_schema
 from telegram_bots.engine.handlers import (
+    ai,
     anon,
     birthdays,
     chat_games,
@@ -31,9 +32,10 @@ from telegram_bots.engine.handlers import (
     reactions,
     who,
 )
-from telegram_bots.engine.middlewares import AnonymousAdminMiddleware, UserActivityMiddleware
+from telegram_bots.engine.middlewares import AnonymousAdminMiddleware, ChatMemoryMiddleware, UserActivityMiddleware
 from telegram_bots.engine.scheduler import check_chat, create_scheduler
 from telegram_bots.engine.services import iq
+from telegram_bots.engine.services.ai import create_ai
 from telegram_bots.engine.services.quiet_hours import parse_quiet_hours
 
 
@@ -62,18 +64,22 @@ ROUTERS = (
     duel.router,
     quiz.router,
     anon.router,
+    ai.router,
     # takes the answers to riddles and to the question of the day, passes everything else on to reactions
     chat_games.router,
+    # mentions of the bot and replies to it go to Claude, without the keyword reactions
+    ai.talk_router,
     reactions.router,
 )
 
 
-def build_dispatcher(db, settings=None):
-    """settings reach the handlers as the `settings` argument, like db."""
-    dispatcher = Dispatcher(db=db, settings=settings or Settings(bot=content.active()))
+def build_dispatcher(db, settings=None, ai=None):
+    """settings and ai (Claude, None when it is off) reach the handlers as arguments, like db."""
+    dispatcher = Dispatcher(db=db, settings=settings or Settings(bot=content.active()), ai=ai)
     # first, so everything after it sees the anonymous admin as themselves
     dispatcher.message.outer_middleware(AnonymousAdminMiddleware())
     dispatcher.message.outer_middleware(UserActivityMiddleware())
+    dispatcher.message.outer_middleware(ChatMemoryMiddleware())
     dispatcher.callback_query.outer_middleware(UserActivityMiddleware())
     dispatcher.include_routers(*ROUTERS)
     return dispatcher
@@ -91,7 +97,8 @@ async def main(settings):
     iq.start_new_season(db)
 
     bot = Bot(require_token(settings))
-    dispatcher = build_dispatcher(db, settings)
+    claude = create_ai(settings)
+    dispatcher = build_dispatcher(db, settings, claude)
 
     scheduler = create_scheduler(
         bot,
@@ -125,6 +132,8 @@ async def main(settings):
         await dispatcher.start_polling(bot, allowed_updates=dispatcher.resolve_used_update_types())
     finally:
         scheduler.shutdown(wait=False)
+        if claude:
+            await claude.close()
         db.close()
 
 

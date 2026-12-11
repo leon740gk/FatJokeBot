@@ -258,6 +258,16 @@ CREATE TABLE IF NOT EXISTS AnonMessages (
 )
 """
 
+AI_REQUESTS_TABLE = """
+CREATE TABLE IF NOT EXISTS AiRequests (
+    chat_id INTEGER NOT NULL,
+    telegram_id INTEGER NOT NULL,
+    day TEXT NOT NULL,
+    count INTEGER NOT NULL DEFAULT 0,
+    PRIMARY KEY (chat_id, telegram_id, day)
+)
+"""
+
 TABLES = (
     USERS_TABLE,
     ANSWERS_TABLE,
@@ -280,6 +290,7 @@ TABLES = (
     DAILY_ANSWERS_TABLE,
     RIDDLES_TABLE,
     ANON_MESSAGES_TABLE,
+    AI_REQUESTS_TABLE,
 )
 
 
