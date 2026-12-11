@@ -1,5 +1,6 @@
 """Talking to Claude: the last messages of the chat, the prompt and the API call."""
 
+import re
 from collections import defaultdict, deque
 from dataclasses import dataclass
 
@@ -15,6 +16,12 @@ QUESTION_LENGTH = 3000
 MAX_TOKENS = 4000
 TIMEOUT = 45  # seconds
 TELEGRAM_LIMIT = 4096
+# the model now and then thinks aloud ("the tone: sarcasm, in Ukrainian") before the answer itself,
+# so it marks the answer and only that goes to the chat
+REPLY_FORMAT = (
+    "Output format: put the message for the chat inside <reply></reply>, and nothing outside of it. "
+    "Everything inside is posted to the chat word for word, so no notes about the language, the tone or the rules."
+)
 
 
 class Refused(Exception):
@@ -34,6 +41,13 @@ class Line:
 
 def shorten(text, limit):
     return text if len(text) <= limit else text[: limit - 1] + "…"
+
+
+def extract_reply(text):
+    """What is inside <reply>; the whole text when the model forgot the tags."""
+    # the closing tag is missing when the answer was cut off
+    match = re.search(r"<reply>(.*?)(?:</reply>|$)", text, re.DOTALL)
+    return (match[1] if match else text.replace("</reply>", "")).strip()
 
 
 class ChatMemory:
@@ -58,7 +72,7 @@ class ChatMemory:
 
 def system_prompt():
     commands = kb.reaction_data.commands_responses["help"].strip()
-    return f"{kb.ai_data.system_prompt.strip()}\n\n<commands>\n{commands}\n</commands>"
+    return f"{kb.ai_data.system_prompt.strip()}\n\n<commands>\n{commands}\n</commands>\n\n{REPLY_FORMAT}"
 
 
 def user_prompt(history, author, question, now, replied=None):
@@ -96,7 +110,7 @@ class ChatAI:
         )
         if response.stop_reason == "refusal":
             raise Refused
-        text = "".join(block.text for block in response.content if block.type == "text").strip()
+        text = extract_reply("".join(block.text for block in response.content if block.type == "text"))
         if not text:
             raise EmptyAnswer(response.stop_reason)
         return shorten(text, TELEGRAM_LIMIT)

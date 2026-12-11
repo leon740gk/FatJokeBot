@@ -15,7 +15,7 @@ from telegram_bots.engine.db import ai as ai_db
 from telegram_bots.engine.db import chat_games as games_db
 from telegram_bots.engine.scheduler import start_riddle
 from telegram_bots.engine.services import chat_games
-from telegram_bots.engine.services.ai import TELEGRAM_LIMIT, ChatAI, create_ai
+from telegram_bots.engine.services.ai import TELEGRAM_LIMIT, ChatAI, create_ai, extract_reply
 from telegram_bots.tests.fake_telegram import BOT_USER, CHAT, feed, reply_update, sent_texts, text_update, user
 
 ALEX = user(7, "Alex")
@@ -171,6 +171,22 @@ def test_long_answer_fits_telegram(chat, bot, claude):
     claude.text = "а" * 5000
     chat(ALEX, "@fat_joke_bot привет")
     assert len(sent_texts(bot)[0]) == TELEGRAM_LIMIT
+
+
+def test_notes_to_itself_stay_out_of_the_chat(chat, bot, claude):
+    claude.text = "Lars пише російською, але відповідаю українською. Тон: сарказм.\n\n<reply>Дякую, Ларсе.</reply>"
+    chat(ALEX, "@fat_joke_bot привет")
+    assert sent_texts(bot) == ["Дякую, Ларсе."]
+    # nor are they kept in the history
+    chat(ALEX, "@fat_joke_bot ещё")
+    assert "Тон: сарказм" not in claude.prompt
+
+
+def test_extract_reply():
+    assert extract_reply("<reply>\nпервый\n\nвторой\n</reply>") == "первый\n\nвторой"
+    assert extract_reply("без тегов") == "без тегов"
+    assert extract_reply("<reply>оборвался") == "оборвался"
+    assert extract_reply("<reply></reply>") == ""
 
 
 def test_only_the_main_chat(db, bot, claude):
