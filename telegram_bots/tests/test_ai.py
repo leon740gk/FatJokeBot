@@ -230,3 +230,11 @@ def test_request_counts(db):
     ai_db.add_request(db, 1, 8, "2026-12-11")
     assert ai_db.requests_by(db, 1, 7, "2026-12-11") == 1 and ai_db.requests_in(db, 1, "2026-12-11") == 2
     assert ai_db.requests_by(db, 1, 7, "2026-12-12") == 0
+
+
+def test_personal_tone(chat, claude, monkeypatch):
+    monkeypatch.setattr(content.kb.ai_data, "personal_tones", {"alex": "с ним тепло"})
+    chat(ALEX, "@fat_joke_bot привет")
+    assert "<author_tone>\nс ним тепло\n</author_tone>" in claude.prompt
+    chat(BOB, "@fat_joke_bot и мне")
+    assert "<author_tone>" not in claude.prompt

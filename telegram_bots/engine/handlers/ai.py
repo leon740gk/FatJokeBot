@@ -14,7 +14,7 @@ from telegram_bots.engine.content import kb
 from telegram_bots.engine.db import ai as ai_db
 from telegram_bots.engine.db import chat_games as games_db
 from telegram_bots.engine.scheduler import KYIV
-from telegram_bots.engine.services.ai import EmptyAnswer, Refused, user_prompt
+from telegram_bots.engine.services.ai import EmptyAnswer, Refused, personal_tone, user_prompt
 from telegram_bots.engine.services.people import display_name, is_person
 
 logger = logging.getLogger(__name__)
@@ -64,7 +64,7 @@ async def ask_claude(message: Message, question, db, settings, ai):
     ai_db.add_request(db, chat_id, user.id, day)
     author = display_name(user)
     history = ai.memory.before(chat_id, message.message_id)
-    prompt = user_prompt(history, author, question, now, replied_to(message))
+    prompt = user_prompt(history, author, question, now, replied_to(message), personal_tone(user.username))
     try:
         async with ChatActionSender.typing(
             bot=message.bot, chat_id=chat_id, message_thread_id=message.message_thread_id

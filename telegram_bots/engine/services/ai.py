@@ -75,14 +75,22 @@ def system_prompt():
     return f"{kb.ai_data.system_prompt.strip()}\n\n<commands>\n{commands}\n</commands>\n\n{REPLY_FORMAT}"
 
 
-def user_prompt(history, author, question, now, replied=None):
-    """replied is (author, text) of the message the question replies to."""
+def personal_tone(username):
+    """How to talk to this person instead of the usual tone, or None; keyed by @username, case ignored."""
+    tones = getattr(kb.ai_data, "personal_tones", {})
+    return tones.get(username.lower()) if username else None
+
+
+def user_prompt(history, author, question, now, replied=None, tone=None):
+    """replied is (author, text) of the message the question replies to; tone is the author's personal tone."""
     parts = [f"<now>{now:%Y-%m-%d %H:%M}, Kyiv</now>"]
     if history:
         lines = "\n".join(f"{line.author}: {line.text}" for line in history)
         parts.append(f"<chat_history>\n{lines}\n</chat_history>")
     if replied:
         parts.append(f"<replied_to>\n{replied[0]}: {shorten(replied[1], QUESTION_LENGTH)}\n</replied_to>")
+    if tone:
+        parts.append(f"<author_tone>\n{tone.strip()}\n</author_tone>")
     parts.append(f"<message_to_you>\n{author}: {shorten(question, QUESTION_LENGTH)}\n</message_to_you>")
     return "\n\n".join(parts)
 
