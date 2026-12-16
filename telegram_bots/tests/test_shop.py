@@ -148,7 +148,7 @@ def test_roast_of_someone_quiet_or_gentle(chat, db, bot, claude, monkeypatch):
     give(db, 7, 100)
     chat(CARL, "/me")
     chat(ALEX, "/roast @carl")
-    assert sent_texts(bot)[-1].startswith("Carl давно ничего не писал(а)") and not claude.calls
+    assert sent_texts(bot)[-1].startswith("Я ещё не набрал на Carl компромата") and not claude.calls
     monkeypatch.setattr("telegram_bots.knowledge_base.fat_joke.ai_data.personal_tones", {"carl": "с ним по-доброму"})
     chat(CARL, "я тут")
     chat(ALEX, "/roast @carl")
