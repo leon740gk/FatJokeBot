@@ -15,6 +15,12 @@ def get_open(db, chat_id):
     return row[0] if row else None
 
 
+def open_options(db, chat_id):
+    """(message_id, options) of the poll still running in the chat, or None; options as in create()."""
+    row = db.fetch_one("SELECT message_id, options FROM WhoPolls WHERE chat_id = ? AND closed_at IS NULL", (chat_id,))
+    return (row[0], [tuple(option) for option in json.loads(row[1])]) if row else None
+
+
 def used_questions(db, chat_id):
     return {row[0] for row in db.fetch_all("SELECT question FROM WhoPolls WHERE chat_id = ?", (chat_id,))}
 

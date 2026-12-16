@@ -7,9 +7,10 @@ from aiogram.types import Message
 
 from telegram_bots.engine.content import kb
 from telegram_bots.engine.db import achievements as achievements_db
+from telegram_bots.engine.db import shop as shop_db
 from telegram_bots.engine.db import users as users_db
 from telegram_bots.engine.scheduler import KYIV
-from telegram_bots.engine.services import achievements, monthly, weekly
+from telegram_bots.engine.services import achievements, monthly, shop, weekly
 from telegram_bots.engine.services.people import is_person
 
 router = Router(name="profile")
@@ -31,6 +32,7 @@ async def me_command(message: Message, db):
         achievements.battle_points(db, target.id),
         achievements.collect(db, target.id),
         achievements_db.unlocked(db, target.id),
+        shop_db.last_detail(db, target.id, shop.TITLE),
     )
     await message.answer(text)
 

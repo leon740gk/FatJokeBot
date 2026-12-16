@@ -40,8 +40,12 @@ def option_labels(options):
     ]
 
 
-def result(question, options, counts):
-    """Announcement of who got the most votes, with a real mention of each winner."""
+def result(question, options, counts, bribed=()):
+    """Announcement of who got the most votes, with a real mention of each winner.
+
+    bribed: telegram_id of those who bought a vote for themselves in /shop, each gets one more."""
+    bribers = [option for option in options if option[0] in bribed]
+    counts = [count + (option[0] in bribed) for option, count in zip(options, counts, strict=False)]
     best = max(counts, default=0)
     if not best:
         return Text(kb.texts.who_no_votes.format(question=question))
@@ -54,4 +58,7 @@ def result(question, options, counts):
         parts.append(TextMention(name, user=User(id=user_id, is_bot=False, first_name=name)))
     votes = plural(best, *kb.texts.vote_forms)
     parts.append(f"! {best} {votes}" + (kb.texts.who_shared if len(winners) > 1 else " 🏆"))
+    if bribers:
+        names = ", ".join(shown_name(name, username, user_id) for user_id, name, username in bribers)
+        parts.append(kb.texts.who_bribed.format(names=names))
     return Text(*parts)

@@ -286,3 +286,52 @@ ai_limit = "На сегодня ты меня заговорил(а): {limit} о
 ai_chat_limit = "Всё, чат, на сегодня я выговорился. Продолжим завтра 🥱"
 ai_refused = "Не, на такое я отвечать не буду. Давай о чём-нибудь другом 🙈"
 ai_failed = "Мозг завис, перезагружаю. Попробуй чуть позже 🫠"
+
+# the BP shop, /shop; {price} in the items is filled in by the engine
+profile_title = "🏷 Титул: {title}"
+shop_title = "🛒 Магазин. У тебя {balance} BP\n"
+shop_items = {
+    "roast": "🔥 /roast @ник — заказать прожарку у бота, {price} BP. Ответом на сообщение тоже работает",
+    "title": "🏷 /title текст — титул в профиле /me, {price} BP",
+    "shield": "🛡 /shield — иммунитет от жиртреста дня на сегодня, {price} BP",
+    "bribe": "💸 /bribe — купить себе +1 голос в идущем опросе «Кто из нас…», {price} BP",
+}
+shop_footer = "\nПотраченные BP уходят из рейтинга, так что думай, прежде чем шиковать 💅"
+shop_no_money = "Это стоит {price} BP, а у тебя {balance}. Иди фарми 🌾"
+title_how_to = "Титул в профиле /me за {price} BP: /title Повелитель Черепах. До {length} символов"
+title_bad = "Такой титул не повесить: нужен текст до {length} символов"
+title_bought = "🏷 {who} теперь «{title}». Купил(а) за свои, имеет право"
+shield_too_late = "Жиртрест дня уже выбран, щит поздно покупать 🍩"
+shield_already = "Щит на сегодня у тебя уже есть 🛡"
+shield_bought = "🛡 {who} купил(а) иммунитет от жиртреста на сегодня. Жиром откупился(ась) 💰"
+fat_all_shielded = "Все откупились щитами, жиртреста сегодня не будет. Капитализм победил 💸"
+bribe_no_poll = "Сейчас нет опроса «Кто из нас…», подкупать некого 🗳"
+bribe_not_option = "Тебя нет в вариантах этого опроса, голос себе не купить 🤷"
+bribe_already = "Ты уже купил(а) голос в этом опросе, совесть имей 😏"
+bribe_bought = "💸 {who} купил(а) себе +1 голос в этом опросе. Демократия, которую мы заслужили"
+who_bribed = "\n💸 С купленными голосами: {names}"
+roast_how_to = "Кого жарим? /roast @ник или ответь /roast на сообщение. Стоит {price} BP 🔥"
+roast_nothing = "{name} давно ничего не писал(а), не за что зацепиться 🤷"
+
+# bets on anything, /predict
+predict_how_to = "Пари на что угодно: /predict Lars опять опоздает на катку.\nОстальные ставят по {stake} BP кнопками «сбудется» или «нет», до {max} BP на человека, исход отмечаешь ты."
+predict_too_long = "Слишком длинно, максимум {length} символов ✂️"
+predict_open = "🔮 Пари от {author}:\n«{text}»\n\n{bank}\n\nСтавки принимаются {hours} ч. Исход отмечает {author}, а если за {days} дней не отметит, ставки вернутся."
+predict_bank_empty = "💰 Ставок пока нет, до {max} BP на человека"
+predict_bank = "💰 Сбудется: {yes} BP, не сбудется: {no} BP (ставок: {count})"
+predict_yes_button = "✅ +{stake} сбудется"
+predict_no_button = "❌ +{stake} не сбудется"
+predict_came_true_button = "Сбылось"
+predict_failed_button = "Не сбылось"
+predict_cancel_button = "Отменить"
+predict_over = "Это пари уже закончилось"
+predict_bets_closed = "Ставки на это пари уже не принимаются ⏳"
+predict_by_author = "Ставить на своё же пари нельзя, это договорняк 😏"
+predict_too_big = "Не больше {max} BP на одно пари"
+predict_not_author = "Исход отмечает автор пари 🤚"
+predict_result = {
+    "yes": "🔮 «{text}»\n\n✅ Сбылось! Так сказал(а) {author}.",
+    "no": "🔮 «{text}»\n\n❌ Не сбылось. Так сказал(а) {author}.",
+    "cancelled": "🔮 «{text}»\n\n🚫 Пари отменено, ставки вернулись.",
+    "expired": "🔮 «{text}»\n\n⌛ {author} так и не сказал(а), чем всё кончилось. Ставки вернулись.",
+}

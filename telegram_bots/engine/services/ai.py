@@ -12,6 +12,11 @@ from telegram_bots.engine.content import kb
 HISTORY_SIZE = 15
 HISTORY_TEXT_LENGTH = 500
 QUESTION_LENGTH = 3000
+# the chronicle reads a whole day, so each message is cut shorter and the latest ones are taken
+CHRONICLE_TEXT_LENGTH = 300
+CHRONICLE_LINES = 400
+# fewer messages than this in a day and there is nothing to write about
+CHRONICLE_MIN_LINES = 15
 # Claude's thinking counts too, so it is well above the length of an answer
 MAX_TOKENS = 4000
 TIMEOUT = 45  # seconds
@@ -92,6 +97,28 @@ def user_prompt(history, author, question, now, replied=None, tone=None):
     if tone:
         parts.append(f"<author_tone>\n{tone.strip()}\n</author_tone>")
     parts.append(f"<message_to_you>\n{author}: {shorten(question, QUESTION_LENGTH)}\n</message_to_you>")
+    return "\n\n".join(parts)
+
+
+def roast_prompt(buyer, target, messages, now, tone=None):
+    """Claude roasts `target` for `buyer`, who paid for it in /shop; messages are the target's own, oldest first."""
+    task = kb.ai_data.roast_task.format(buyer=buyer, target=target)
+    parts = [f"<now>{now:%Y-%m-%d %H:%M}, Kyiv</now>", f"<task>\n{task.strip()}\n</task>"]
+    if tone:
+        parts.append(f"<target_tone>\n{tone.strip()}\n</target_tone>")
+    lines = "\n".join(shorten(text, HISTORY_TEXT_LENGTH) for text in messages)
+    parts.append(f"<their_messages>\n{lines}\n</their_messages>")
+    return "\n\n".join(parts)
+
+
+def chronicle_prompt(lines, tones, now):
+    """The evening chronicle of the day: lines are (time "HH:MM", name, text), tones {name: tone}."""
+    parts = [f"<now>{now:%Y-%m-%d %H:%M}, Kyiv</now>", f"<task>\n{kb.ai_data.chronicle_task.strip()}\n</task>"]
+    if tones:
+        listed = "\n".join(f"{name}: {tone.strip()}" for name, tone in tones.items())
+        parts.append(f"<people_tones>\n{listed}\n</people_tones>")
+    log = "\n".join(f"{time} {name}: {shorten(text, CHRONICLE_TEXT_LENGTH)}" for time, name, text in lines)
+    parts.append(f"<chat_log>\n{log}\n</chat_log>")
     return "\n\n".join(parts)
 
 

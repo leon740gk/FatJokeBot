@@ -381,7 +381,9 @@ def test_scheduler_jobs(db, bot):
     assert asyncio.run(job_ids("", False)) == [
         "close_duels",
         "close_expired_questions",
+        "close_predictions",
         "close_who_polls",
+        "forget_old_messages",
         "riddle_tick",
         "update_activity",
     ]
@@ -389,7 +391,9 @@ def test_scheduler_jobs(db, bot):
     assert asyncio.run(job_ids(CHAT.id, False)) == [
         "close_duels",
         "close_expired_questions",
+        "close_predictions",
         "close_who_polls",
+        "forget_old_messages",
         "hourly_bam",
         "plan_loot",
         "riddle_tick",

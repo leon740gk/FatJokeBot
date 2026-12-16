@@ -8,9 +8,10 @@ from aiogram.types import Message
 
 from telegram_bots.engine.content import kb
 from telegram_bots.engine.db import fat_days as fat_days_db
+from telegram_bots.engine.db import shop as shop_db
 from telegram_bots.engine.db import users as users_db
 from telegram_bots.engine.scheduler import KYIV
-from telegram_bots.engine.services import fat_day
+from telegram_bots.engine.services import fat_day, shop
 
 router = Router(name="fat_day")
 # only people who wrote in the last month can become the fatty, so the long gone don't win
@@ -30,6 +31,12 @@ async def fat_command(message: Message, db):
     if not candidates:
         # only when /fat came from an anonymous admin, anyone else has just been touched by the activity middleware
         await message.answer(kb.texts.anonymous_sender)
+        return
+    # those who bought a shield in /shop for today
+    shielded = shop_db.buyers(db, chat_id, shop.SHIELD, day=day)
+    candidates = [candidate for candidate in candidates if candidate[0] not in shielded]
+    if not candidates:
+        await message.answer(kb.texts.fat_all_shielded)
         return
     user_id, name, username = random.choice(candidates)
     if not fat_days_db.claim(db, chat_id, day, user_id):

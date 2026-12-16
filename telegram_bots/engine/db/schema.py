@@ -268,6 +268,56 @@ CREATE TABLE IF NOT EXISTS AiRequests (
 )
 """
 
+PURCHASES_TABLE = """
+CREATE TABLE IF NOT EXISTS Purchases (
+    id INTEGER PRIMARY KEY,
+    chat_id INTEGER NOT NULL,
+    telegram_id INTEGER NOT NULL,
+    item TEXT NOT NULL,
+    price INTEGER NOT NULL,
+    day TEXT NOT NULL,
+    detail TEXT,
+    created_at TEXT DEFAULT CURRENT_TIMESTAMP
+)
+"""
+
+PREDICTIONS_TABLE = """
+CREATE TABLE IF NOT EXISTS Predictions (
+    id INTEGER PRIMARY KEY,
+    chat_id INTEGER NOT NULL,
+    message_id INTEGER,
+    author INTEGER NOT NULL,
+    text TEXT NOT NULL,
+    created_at TEXT DEFAULT CURRENT_TIMESTAMP,
+    outcome TEXT,
+    resolved_at TEXT
+)
+"""
+
+PREDICTION_BETS_TABLE = """
+CREATE TABLE IF NOT EXISTS PredictionBets (
+    prediction_id INTEGER NOT NULL,
+    telegram_id INTEGER NOT NULL,
+    side INTEGER NOT NULL,
+    amount INTEGER NOT NULL,
+    payout INTEGER,
+    PRIMARY KEY (prediction_id, telegram_id)
+)
+"""
+
+CHAT_LOG_TABLE = """
+CREATE TABLE IF NOT EXISTS ChatLog (
+    id INTEGER PRIMARY KEY,
+    chat_id INTEGER NOT NULL,
+    message_id INTEGER NOT NULL,
+    telegram_id INTEGER NOT NULL,
+    name TEXT NOT NULL,
+    username TEXT,
+    text TEXT NOT NULL,
+    sent_at TEXT DEFAULT CURRENT_TIMESTAMP
+)
+"""
+
 TABLES = (
     USERS_TABLE,
     ANSWERS_TABLE,
@@ -291,6 +341,10 @@ TABLES = (
     RIDDLES_TABLE,
     ANON_MESSAGES_TABLE,
     AI_REQUESTS_TABLE,
+    PURCHASES_TABLE,
+    PREDICTIONS_TABLE,
+    PREDICTION_BETS_TABLE,
+    CHAT_LOG_TABLE,
 )
 
 

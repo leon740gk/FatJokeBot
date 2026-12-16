@@ -2,13 +2,14 @@ import functools
 import logging
 import random
 import time
-from datetime import datetime
+from datetime import UTC, datetime
 from zoneinfo import ZoneInfo
 
 from aiogram.enums import ChatMemberStatus
 from aiogram.exceptions import TelegramAPIError
 from aiogram.types import LinkPreviewOptions, ReplyParameters
 from aiogram.utils.keyboard import InlineKeyboardBuilder
+from anthropic import AnthropicError
 from apscheduler.schedulers.asyncio import AsyncIOScheduler
 
 from telegram_bots.config import env_prefix
@@ -16,11 +17,14 @@ from telegram_bots.engine import content
 from telegram_bots.engine.content import kb
 from telegram_bots.engine.db import bets as bets_db
 from telegram_bots.engine.db import chat_games as games_db
+from telegram_bots.engine.db import chat_log as chat_log_db
 from telegram_bots.engine.db import duels as duels_db
 from telegram_bots.engine.db import loot as loot_db
 from telegram_bots.engine.db import news as news_db
+from telegram_bots.engine.db import predictions as predictions_db
 from telegram_bots.engine.db import quiz as quiz_db
 from telegram_bots.engine.db import quotes as quotes_db
+from telegram_bots.engine.db import shop as shop_db
 from telegram_bots.engine.db import users as users_db
 from telegram_bots.engine.db import who_polls as who_db
 from telegram_bots.engine.db.backup import backup_database
@@ -32,11 +36,21 @@ from telegram_bots.engine.services import (
     loot,
     monthly,
     news,
+    predictions,
     quiz,
     quotes,
+    shop,
     texts,
     weekly,
     who,
+)
+from telegram_bots.engine.services.ai import (
+    CHRONICLE_LINES,
+    CHRONICLE_MIN_LINES,
+    EmptyAnswer,
+    Refused,
+    chronicle_prompt,
+    personal_tone,
 )
 from telegram_bots.engine.services.members import present_members
 from telegram_bots.engine.services.people import mention
@@ -263,7 +277,8 @@ async def close_who_polls(bot, db, hours=who.POLL_HOURS):
     for chat_id, message_id, question, options in who_db.take_expired(db, hours):
         try:
             poll = await bot.stop_poll(chat_id, message_id)
-            text = who.result(question, options, [option.voter_count for option in poll.options])
+            bribed = shop_db.buyers(db, chat_id, shop.BRIBE, detail=str(message_id))
+            text = who.result(question, options, [option.voter_count for option in poll.options], bribed)
             await bot.send_message(
                 chat_id,
                 **text.as_kwargs(),
@@ -410,6 +425,72 @@ async def close_duels(bot, db):
         await finish_duel(bot, db, duel.from_row(row))
 
 
+def utc_text(moment):
+    """A datetime as SQLite's CURRENT_TIMESTAMP writes it, in UTC."""
+    return moment.astimezone(UTC).strftime("%Y-%m-%d %H:%M:%S")
+
+
+def chronicle_lines(rows):
+    """(Kyiv "HH:MM", name, text) of the ChatLog rows, the latest ones when there are too many."""
+    lines = []
+    for sent_at, name, _, text in rows[-CHRONICLE_LINES:]:
+        moment = datetime.strptime(sent_at, "%Y-%m-%d %H:%M:%S").replace(tzinfo=UTC).astimezone(KYIV)
+        lines.append((f"{moment:%H:%M}", name, text))
+    return lines
+
+
+async def evening_chronicle(bot, db, chat_id, ai):
+    """Claude's sarcastic chronicle of the day in the chat; nothing on a quiet day or when Claude fails."""
+    now = datetime.now(KYIV)
+    midnight = now.replace(hour=0, minute=0, second=0, microsecond=0)
+    rows = chat_log_db.since(db, int(chat_id), utc_text(midnight))
+    if len(rows) < CHRONICLE_MIN_LINES:
+        return
+    tones = {name: personal_tone(username) for _, name, username, _ in rows if personal_tone(username)}
+    try:
+        text = await ai.answer(chronicle_prompt(chronicle_lines(rows), tones, now))
+    except (AnthropicError, EmptyAnswer, Refused) as error:
+        logger.error("no chronicle from Claude: %s: %s", type(error).__name__, error)
+        return
+    try:
+        sent = await bot.send_message(chat_id, text)
+    except TelegramAPIError as error:
+        logger.error("can't send the chronicle to chat %s: %s", chat_id, error.message)
+        return
+    # a reply to the chronicle goes to Claude like a reply to any of its answers
+    ai.memory.add_answer(int(chat_id), sent.message_id, text)
+
+
+async def forget_old_messages(db):
+    chat_log_db.forget_old(db)
+
+
+def prediction_names(db, user_ids):
+    names = {}
+    for user_id in user_ids:
+        profile = users_db.get_profile(db, user_id)
+        names[user_id] = profile[1] if profile else str(user_id)
+    return names
+
+
+async def finish_prediction(bot, db, current, outcome):
+    """Settles the bets of a /predict by the outcome ("yes", "no", "cancelled" or "expired") and shows the result."""
+    if not predictions_db.resolve(db, current.id, outcome):
+        return
+    placed, paid = predictions.settle(db, current, outcome)
+    names = prediction_names(db, [current.author, *(user_id for user_id, _, _ in placed)])
+    text = predictions.result_text(names[current.author], current.text, outcome, placed, paid, names)
+    try:
+        await bot.edit_message_text(text, chat_id=current.chat_id, message_id=current.message_id)
+    except TelegramAPIError as error:
+        logger.warning("can't show the prediction %s result: %s", current.id, error.message)
+
+
+async def close_predictions(bot, db):
+    for prediction_id in predictions_db.stale(db, predictions.OPEN_DAYS):
+        await finish_prediction(bot, db, predictions.from_row(predictions_db.get(db, prediction_id)), "expired")
+
+
 async def backup(db_path, backup_dir):
     backup_database(db_path, backup_dir)
 
@@ -434,7 +515,10 @@ def create_scheduler(
     this_or_that_enabled=False,
     riddles_enabled=False,
     tonight_poll_enabled=False,
+    chronicle_enabled=False,
+    ai=None,
 ):
+    """ai is Claude (ChatAI), None when it is off."""
     scheduler = AsyncIOScheduler(timezone=KYIV)
     scheduler.add_job(update_activity, "cron", hour=14, minute=55, kwargs={"db": db})
     scheduler.add_job(
@@ -443,6 +527,8 @@ def create_scheduler(
     scheduler.add_job(close_who_polls, "interval", minutes=1, kwargs={"bot": bot, "db": db})
     scheduler.add_job(close_duels, "interval", minutes=1, kwargs={"bot": bot, "db": db})
     scheduler.add_job(riddle_tick, "interval", minutes=1, kwargs={"bot": bot, "db": db})
+    scheduler.add_job(close_predictions, "interval", minutes=30, kwargs={"bot": bot, "db": db})
+    scheduler.add_job(forget_old_messages, "cron", hour=4, minute=30, kwargs={"db": db})
     if db_path and backup_dir:
         # the bot may be down at 04:00 (laptop asleep, restart), so a missed backup still runs later the same day
         scheduler.add_job(
@@ -543,6 +629,10 @@ def create_scheduler(
             misfire_grace_time=6 * 60 * 60,
             coalesce=True,
             kwargs={"bot": bot, "db": db, "chat_id": chat_id},
+        )
+    if chronicle_enabled and ai and ai.serves(int(chat_id)):
+        scheduler.add_job(
+            evening_chronicle, "cron", hour=22, minute=0, kwargs={"bot": bot, "db": db, "chat_id": chat_id, "ai": ai}
         )
     if miss_you_enabled:
         scheduler.add_job(we_miss_you, "cron", hour=15, minute=0, kwargs={"bot": bot, "db": db, "chat_id": chat_id})

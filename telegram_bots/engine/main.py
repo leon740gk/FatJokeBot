@@ -26,10 +26,12 @@ from telegram_bots.engine.handlers import (
     members,
     news,
     party,
+    predict,
     profile,
     quiz,
     quotes,
     reactions,
+    shop,
     who,
 )
 from telegram_bots.engine.middlewares import AnonymousAdminMiddleware, ChatMemoryMiddleware, UserActivityMiddleware
@@ -59,6 +61,8 @@ ROUTERS = (
     fat_day.router,
     profile.router,
     who.router,
+    shop.router,
+    predict.router,
     party.router,
     loot.router,
     duel.router,
@@ -120,6 +124,8 @@ async def main(settings):
         this_or_that_enabled=settings.this_or_that_enabled,
         riddles_enabled=settings.riddles_enabled,
         tonight_poll_enabled=settings.tonight_poll_enabled,
+        chronicle_enabled=settings.chronicle_enabled,
+        ai=claude,
     )
     scheduler.start()
     try:

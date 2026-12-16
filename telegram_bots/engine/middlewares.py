@@ -7,6 +7,7 @@ from aiogram.enums import ChatMemberStatus, ChatType
 from aiogram.exceptions import TelegramAPIError
 from aiogram.types import Message
 
+from telegram_bots.engine.db import chat_log as chat_log_db
 from telegram_bots.engine.db import users as users_db
 from telegram_bots.engine.db import weekly as weekly_db
 from telegram_bots.engine.scheduler import KYIV
@@ -103,13 +104,17 @@ class UserActivityMiddleware(BaseMiddleware):
 
 
 class ChatMemoryMiddleware(BaseMiddleware):
-    """Keeps the last messages of the chat for Claude, when it is on there."""
+    """Keeps the messages of the chat for Claude, when it is on there: the last ones in memory for the answers,
+    those of the last days in the database for the evening chronicle and the roasts."""
 
     async def __call__(self, handler, event, data):
         ai = data.get("ai")
         if ai and ai.serves(event.chat.id) and event.text and not event.text.startswith("/"):
-            if event.from_user and is_person(event.from_user):
-                ai.memory.add(event.chat.id, event.message_id, display_name(event.from_user), event.text)
+            user = event.from_user
+            if user and is_person(user):
+                name = display_name(user)
+                ai.memory.add(event.chat.id, event.message_id, name, event.text)
+                chat_log_db.add(data["db"], event.chat.id, event.message_id, user.id, name, user.username, event.text)
         return await handler(event, data)
 
 

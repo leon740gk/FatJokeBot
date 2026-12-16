@@ -77,6 +77,8 @@ class Settings:
     # answers a day (Kyiv time) for one person and for the whole chat, 0 means no limit
     ai_daily_limit: int = 20
     ai_chat_daily_limit: int = 100
+    # Claude's sarcastic chronicle of the day in the main chat at 22:00 Kyiv time, needs Claude on
+    chronicle_enabled: bool = False
 
     @property
     def env_prefix(self):
@@ -121,6 +123,7 @@ def load_settings(bot, environ=None):
         ai_model=get("AI_MODEL") or "claude-haiku-5-5",
         ai_daily_limit=int(get("AI_DAILY_LIMIT") or 20),
         ai_chat_daily_limit=int(get("AI_CHAT_DAILY_LIMIT") or 100),
+        chronicle_enabled=_flag(get("CHRONICLE_ENABLED")),
     )
 
 

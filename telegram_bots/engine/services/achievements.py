@@ -7,6 +7,8 @@ from telegram_bots.engine.db import bets as bets_db
 from telegram_bots.engine.db import chat_games as games_db
 from telegram_bots.engine.db import duels as duels_db
 from telegram_bots.engine.db import loot as loot_db
+from telegram_bots.engine.db import predictions as predictions_db
+from telegram_bots.engine.db import shop as shop_db
 from telegram_bots.engine.services.fat_day import times_word
 
 # every achievement adds to Battle Points, so the rank grows not only from the loot
@@ -78,13 +80,18 @@ def battle_points(db, user_id):
         loot_db.points(db, user_id)
         + duels_db.points(db, user_id)
         + bets_db.balance_change(db, user_id)
+        + predictions_db.balance_change(db, user_id)
+        - shop_db.spent(db, user_id)
         + games_db.points(db, user_id)
         + ACHIEVEMENT_BP * len(achievements_db.unlocked(db, user_id))
     )
 
 
 def rank_for(points):
-    return max((rank for rank in kb.theme_data.ranks if points >= rank[0]), key=lambda rank: rank[0])[1]
+    ranks = kb.theme_data.ranks
+    # below the lowest rank only after spending more than there was, e.g. two purchases at once
+    reached = [rank for rank in ranks if points >= rank[0]] or [min(ranks, key=lambda rank: rank[0])]
+    return max(reached, key=lambda rank: rank[0])[1]
 
 
 def next_rank(points):
@@ -112,9 +119,13 @@ def announcement(who, codes, old_points, new_points, rng=random):
     return "\n".join(lines)
 
 
-def format_profile(name, iq_level, points, stats, unlocked_codes):
+def format_profile(name, iq_level, points, stats, unlocked_codes, title=None):
+    """title is the one bought in /shop, or None."""
     texts, achievements = kb.texts, kb.theme_data.achievements
-    lines = [f"👤 {name}", texts.profile_rank.format(rank=rank_for(points), points=points)]
+    lines = [f"👤 {name}"]
+    if title:
+        lines.append(texts.profile_title.format(title=title))
+    lines.append(texts.profile_rank.format(rank=rank_for(points), points=points))
     upcoming = next_rank(points)
     if upcoming:
         lines.append(texts.profile_next_rank.format(rank=upcoming[1], points=upcoming[0]))
