@@ -4,7 +4,7 @@ from aiogram.types import User
 from aiogram.utils.formatting import Text, TextMention
 
 from telegram_bots.engine.content import kb
-from telegram_bots.engine.services.people import mention
+from telegram_bots.engine.services.people import mention, shown_name
 from telegram_bots.engine.services.words import plural
 
 # a Telegram poll takes 2 to 10 options
@@ -33,8 +33,11 @@ def pick_options(members, rng=random):
 
 def option_labels(options):
     """Names on the poll; a username tells apart people with the same name."""
-    names = [name for _, name, _ in options]
-    return [mention(name, username) if names.count(name) > 1 else name for _, name, username in options]
+    names = [shown_name(name, username, user_id) for user_id, name, username in options]
+    return [
+        mention(name, username) if names.count(name) > 1 else name
+        for name, (_, _, username) in zip(names, options, strict=True)
+    ]
 
 
 def result(question, options, counts):
@@ -44,9 +47,10 @@ def result(question, options, counts):
         return Text(kb.texts.who_no_votes.format(question=question))
     winners = [option for option, count in zip(options, counts, strict=False) if count == best]
     parts = [kb.texts.who_result.format(question=question)]
-    for index, (user_id, name, _) in enumerate(winners):
+    for index, (user_id, name, username) in enumerate(winners):
         if index:
             parts.append(kb.texts.who_and)
+        name = shown_name(name, username, user_id)
         parts.append(TextMention(name, user=User(id=user_id, is_bot=False, first_name=name)))
     votes = plural(best, *kb.texts.vote_forms)
     parts.append(f"! {best} {votes}" + (kb.texts.who_shared if len(winners) > 1 else " 🏆"))

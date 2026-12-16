@@ -787,7 +787,7 @@ def test_who_poll(db, bot, dispatcher):
     feed(dispatcher, bot, **text_update(user(7, "Alex"), "/who"))
     poll = bot.session.of_type(methods.SendPoll)[-1]
     poll_id = bot.session.next_message_id
-    assert poll.question.startswith("Кто из нас ") and sorted(poll.options) == ["Alex", "Bob"]
+    assert poll.question.startswith("Кто из нас ") and sorted(poll.options) == ["Name7", "Name8"]
     assert poll.is_anonymous is False
 
     # one poll at a time, the scheduled one too
@@ -801,12 +801,12 @@ def test_who_poll(db, bot, dispatcher):
     assert not bot.session.of_type(methods.StopPoll)
 
     db.execute("UPDATE WhoPolls SET created_at = datetime('now', '-4 hours')")
-    winner = poll.options.index("Bob")
+    winner = poll.options.index("Name8")
     bot.session.poll_votes = [2 if index == winner else 1 for index in range(2)]
     asyncio.run(close_who_polls(bot, db))
     assert bot.session.of_type(methods.StopPoll)[-1].message_id == poll_id
     announce = bot.session.of_type(methods.SendMessage)[-1]
-    assert f"«{poll.question}»" in announce.text and "это Bob! 2 голоса 🏆" in announce.text
+    assert f"«{poll.question}»" in announce.text and "это Name8! 2 голоса 🏆" in announce.text
     assert announce.entities[0].user.id == 8 and announce.reply_parameters.message_id == poll_id
     asyncio.run(close_who_polls(bot, db))
     assert len(bot.session.of_type(methods.StopPoll)) == 1
@@ -814,6 +814,17 @@ def test_who_poll(db, bot, dispatcher):
     # the next poll asks a new question
     feed(dispatcher, bot, **text_update(user(7, "Alex"), "/who"))
     assert bot.session.of_type(methods.SendPoll)[-1].question != poll.question
+
+
+def test_who_poll_leaves_out_who_has_gone(db, bot, dispatcher):
+    for user_id, name in ((7, "Alex"), (8, "Bob"), (9, "Gone")):
+        feed(dispatcher, bot, **text_update(user(user_id, name), "привет"))
+    # left while the bot didn't see it
+    bot.session.left_users.add(9)
+    feed(dispatcher, bot, **text_update(user(7, "Alex"), "/who"))
+    # names come fresh from Telegram
+    assert sorted(bot.session.of_type(methods.SendPoll)[-1].options) == ["Name7", "Name8"]
+    assert in_chat(db)[9] == 0
 
 
 def duel_row(db):

@@ -38,6 +38,7 @@ from telegram_bots.engine.services import (
     weekly,
     who,
 )
+from telegram_bots.engine.services.members import present_members
 from telegram_bots.engine.services.people import mention
 from telegram_bots.engine.services.quiet_hours import is_quiet
 
@@ -243,7 +244,7 @@ async def monthly_summary(bot, db, chat_id):
 
 async def start_who_poll(bot, db, chat_id, rng=random):
     """Sends a "Кто из нас…" poll with the chat members; returns its message_id, None with fewer than two people."""
-    options = who.pick_options(users_db.get_member_profiles(db), rng)
+    options = who.pick_options(await present_members(bot, db, chat_id), rng)
     if not options:
         return None
     question = who.pick_question(who_db.used_questions(db, int(chat_id)), rng)

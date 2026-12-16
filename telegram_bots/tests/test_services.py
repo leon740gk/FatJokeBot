@@ -1,5 +1,6 @@
 from datetime import datetime, timedelta
 from random import Random
+from types import SimpleNamespace
 from zoneinfo import ZoneInfo
 
 import pytest
@@ -19,6 +20,7 @@ from telegram_bots.engine.services import (
     who,
     words,
 )
+from telegram_bots.engine.services.people import display_name, is_visible
 from telegram_bots.engine.services.reactions import Reply, StickerReplier, text_reactions
 from telegram_bots.knowledge_base.fat_joke.random_phrases import random_phrase_groups
 from telegram_bots.knowledge_base.fat_joke.reaction_data import (
@@ -268,3 +270,10 @@ def test_loot_comes_day_and_night_at_random_minutes():
     now = start.replace(hour=10, minute=30)
     drops = filter(None, (loot.spawn_time(now, rng) for _ in range(50)))
     assert all(now <= at < start.replace(hour=12) for at in drops)
+
+
+def test_invisible_names():
+    assert not is_visible("ᅟᅟᅟ") and not is_visible("​ ") and not is_visible(None)
+    assert is_visible("Ірина") and is_visible("W.")
+    assert display_name(SimpleNamespace(id=5, first_name="ᅟᅟ", username="brye")) == "brye"
+    assert who.option_labels([(1, "ㅤ", "ghost"), (2, "Bob", "b"), (3, "", None)]) == ["ghost", "Bob", "3"]

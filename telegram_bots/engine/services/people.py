@@ -1,3 +1,5 @@
+import unicodedata
+
 # accounts Telegram itself writes from: channel posts in the linked group, anonymous admins and channels;
 # not all of them have is_bot set
 SERVICE_IDS = (
@@ -17,5 +19,21 @@ def mention(name, username):
     return f"{name} (@{username})" if username else name
 
 
+# letters that take up no visible space; some people make their name of them so that it looks empty
+INVISIBLE = {"\u115f", "\u1160", "\u3164", "\uffa0", "\u2800"}
+
+
+def is_visible(name):
+    """Whether the name shows anything: not only spaces, zero-width marks or Hangul fillers."""
+    return any(
+        not char.isspace() and char not in INVISIBLE and unicodedata.category(char) != "Cf" for char in name or ""
+    )
+
+
+def shown_name(name, username, user_id):
+    """The name, or the username when the name is empty or invisible."""
+    return name if is_visible(name) else username or str(user_id)
+
+
 def display_name(user):
-    return user.first_name or user.username or str(user.id)
+    return shown_name(user.first_name, user.username, user.id)

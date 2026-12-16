@@ -9,9 +9,9 @@ from aiogram.types import Message
 
 from telegram_bots.engine.content import kb
 from telegram_bots.engine.db import chat_games as games_db
-from telegram_bots.engine.handlers.members import IN_CHAT_STATUSES
 from telegram_bots.engine.scheduler import KYIV
 from telegram_bots.engine.services import chat_games
+from telegram_bots.engine.services.members import IN_CHAT_STATUSES
 
 logger = logging.getLogger(__name__)
 router = Router(name="anon")
