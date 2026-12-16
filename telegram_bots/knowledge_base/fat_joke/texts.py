@@ -72,6 +72,10 @@ loot_first_takes = "Кто первый нажмёт, тот и заберёт: 
 members_present = '👥 В чате ({count}):'
 members_gone = '\n🚪 Ушли ({count}):'
 members_footer = '\nКто ни разу не писал при боте, появится здесь после первого сообщения.'
+members_left_on = ", ушёл(ла) {date}"
+members_gone_days = "🚪 Ушли за {days} {day_word} ({count}):"
+members_none_gone = "За {days} {day_word} никто не ушёл 👌"
+members_how_to = "/members — кто в чате и кто ушёл, /members 3 — кто ушёл за последние 3 дня (до {max})"
 
 # /party
 party_title = '🎮 Собираем пати в MLBB!'

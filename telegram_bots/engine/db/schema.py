@@ -14,7 +14,8 @@ CREATE TABLE IF NOT EXISTS Users (
     activity_delta INTEGER,
     questionare_done TEXT,
     DOB TEXT,
-    in_chat INTEGER NOT NULL DEFAULT 1
+    in_chat INTEGER NOT NULL DEFAULT 1,
+    left_at TEXT
 )
 """
 
@@ -356,6 +357,9 @@ def init_schema(db):
     if "in_chat" not in _columns(db, "Users"):
         # added 2026-10-31; everyone counts as a member until /members or a leave says otherwise
         db.execute("ALTER TABLE Users ADD COLUMN in_chat INTEGER NOT NULL DEFAULT 1")
+    if "left_at" not in _columns(db, "Users"):
+        # added 2026-12-16; those who left before have no date
+        db.execute("ALTER TABLE Users ADD COLUMN left_at TEXT")
     if "asked_by" not in _columns(db, "QuizMessages"):
         # added 2026-11-02; older questions have no owner, anyone could answer them
         db.execute("ALTER TABLE QuizMessages ADD COLUMN asked_by INTEGER")

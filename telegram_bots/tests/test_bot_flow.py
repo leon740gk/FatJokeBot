@@ -642,8 +642,23 @@ def test_members_command(db, bot, dispatcher):
     report = sent_texts(bot)[-1]
     # names and usernames come fresh from Telegram, the unknown user keeps the old ones
     assert "В чате (2):\n• Name7 — 7\n• Name10 — 10" in report
-    assert "Ушли (2):\n• Name8 — 8\n• Old9 (@old9) — 9" in report
+    today = datetime.now(KYIV).strftime("%d.%m")
+    assert f"Ушли (2):\n• Name8 — 8, ушёл(ла) {today}\n• Old9 (@old9) — 9, ушёл(ла) {today}" in report
     assert in_chat(db) == {7: 1, 8: 0, 9: 0, 10: 1}
+
+    # the date stays from the first time they were found gone, the latest to leave go first
+    db.execute("UPDATE Users SET left_at = datetime('now', '-10 days') WHERE telegram_id = 9")
+    feed(dispatcher, bot, **text_update(user(7, "Old7"), "/members"))
+    assert "• Name8 — 8, ушёл(ла)" in sent_texts(bot)[-1].split("• Name9")[0]
+    feed(dispatcher, bot, **text_update(user(7, "Old7"), "/members 3"))
+    assert sent_texts(bot)[-1] == f"🚪 Ушли за 3 дня (1):\n• Name8 — 8, ушёл(ла) {today}"
+    feed(dispatcher, bot, **text_update(user(7, "Old7"), "/members 1"))
+    assert sent_texts(bot)[-1].startswith("🚪 Ушли за 1 день (1)")
+    bot.session.left_users.discard(8)
+    feed(dispatcher, bot, **text_update(user(7, "Old7"), "/members 5"))
+    assert sent_texts(bot)[-1] == "За 5 дней никто не ушёл 👌"
+    feed(dispatcher, bot, **text_update(user(7, "Old7"), "/members вчера"))
+    assert sent_texts(bot)[-1].startswith("/members — кто в чате")
 
 
 def test_main_starts_up_to_polling(tmp_path, monkeypatch):

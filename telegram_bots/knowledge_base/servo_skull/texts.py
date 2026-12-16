@@ -77,6 +77,10 @@ loot_first_takes = "Хто перший натисне, той і забере: 
 members_present = "👥 У чаті ({count}):"
 members_gone = "\n🚪 Пішли ({count}):"
 members_footer = "\nХто жодного разу не писав при боті, з'явиться тут після першого повідомлення."
+members_left_on = ", пішов(ла) {date}"
+members_gone_days = "🚪 Пішли за {days} {day_word} ({count}):"
+members_none_gone = "За {days} {day_word} ніхто не пішов 👌"
+members_how_to = "/members — хто в чаті і хто пішов, /members 3 — хто пішов за останні 3 дні (до {max})"
 
 # /party
 party_title = "🎮 Збираємо загін!"

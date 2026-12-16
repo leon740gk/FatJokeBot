@@ -72,7 +72,20 @@ def get_active_since(db, since):
 
 
 def set_in_chat(db, user_id, in_chat):
-    db.execute("UPDATE Users SET in_chat = ? WHERE telegram_id = ?", (int(in_chat), user_id))
+    """Marks the user in the chat or gone; the moment they go is kept in left_at (UTC), coming back clears it."""
+    if in_chat:
+        db.execute("UPDATE Users SET in_chat = 1, left_at = NULL WHERE telegram_id = ?", (user_id,))
+    else:
+        db.execute(
+            "UPDATE Users SET in_chat = 0, left_at = CURRENT_TIMESTAMP WHERE telegram_id = ? AND in_chat = 1",
+            (user_id,),
+        )
+
+
+def get_left_at(db, user_id):
+    """When the user left (UTC "YYYY-MM-DD HH:MM:SS"), None if they are in the chat or left before it was kept."""
+    row = db.fetch_one("SELECT left_at FROM Users WHERE telegram_id = ?", (user_id,))
+    return row[0] if row else None
 
 
 def update_profile(db, user):
